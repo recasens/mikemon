@@ -9,7 +9,7 @@ window.MAP_DATA = (function () {
     FLOOR_WOOD: 30, FLOOR_CHECK: 31, WALL_INT: 32, RUG: 33, COUNTER: 34,
     KETTLE: 35, SOFA: 36, TABLE: 37, ESPRESSO: 38, LAPTOP: 39, EXIT_MAT: 40,
     BOOKSHELF: 41, PLANT: 42,
-    SAGRADA_TOP: 43, SAGRADA_BASE: 44, TIBIDABO: 45, COURT: 46, HOOP: 47
+    SAGRADA_TOP: 43, SAGRADA_BASE: 44, TIBIDABO: 45, COURT: 46, HOOP: 47, ERMITA: 48
   };
 
   const WALKABLE = new Set([
@@ -89,9 +89,14 @@ window.MAP_DATA = (function () {
     g[18][16] = T.WINDOW; g[18][20] = T.WINDOW; g[19][18] = T.DOOR;
     g[20][15] = T.BENCH; g[20][16] = T.BENCH; g[20][17] = T.SIGN; g[20][20] = T.BENCH; g[20][21] = T.BENCH;
 
-    fillRect(g, 25, 15, 7, 7, T.SIDEWALK); fillRect(g, 26, 16, 5, 4, T.WALL_SHOP); fillRect(g, 26, 16, 5, 1, T.ROOF_RED);
-    g[16][26] = T.SIDEWALK; g[16][30] = T.SIDEWALK; g[19][26] = T.SIDEWALK; g[19][30] = T.SIDEWALK;
-    g[18][27] = T.WINDOW; g[18][29] = T.WINDOW; g[20][28] = T.BENCH; g[20][26] = T.FLOWER; g[20][30] = T.FLOWER;
+    // Carrer de Jaume Càncer (x:25..32, y:15..21) — Isa, Coro, Roser, Júlia, Manel i els seus fills
+    fillRect(g, 25, 15, 8, 7, T.SIDEWALK);
+    fillRect(g, 26, 16, 6, 1, T.ROOF_RED);
+    fillRect(g, 26, 17, 6, 1, T.WALL_BRICK);
+    g[17][27] = T.WINDOW; g[17][29] = T.WINDOW; g[17][31] = T.WINDOW;
+    g[18][26] = T.SIGN;
+    fillRect(g, 26, 19, 6, 2, T.TALL_GRASS);
+    g[15][26] = T.FLOWER; g[15][31] = T.FLOWER;
 
     fillRect(g, 15, 24, 7, 7, T.SIDEWALK); fillRect(g, 16, 25, 5, 5, T.WALL_SHOP); fillRect(g, 16, 25, 5, 1, T.ROOF_RED);
     fillRect(g, 17, 27, 3, 2, T.GRASS); g[27][18] = T.FLOWER; g[28][18] = T.FLOWER;
@@ -109,9 +114,18 @@ window.MAP_DATA = (function () {
     g[24][38] = T.STATION_ARCH; g[24][39] = T.STATION_ARCH; fillRect(g, 36, 25, 6, 6, T.PATH_GRAVEL); fillRect(g, 37, 27, 4, 2, T.CELEBRATION);
     g[26][36] = T.FLOWER; g[26][41] = T.FLOWER; g[29][36] = T.BENCH; g[29][41] = T.BENCH;
 
-    fillRect(g, 1, 24, 10, 13, T.GRASS); fillRect(g, 5, 24, 2, 8, T.PATH_GRAVEL);
-    fillRect(g, 2, 26, 3, 4, T.TALL_GRASS); fillRect(g, 7, 26, 3, 4, T.TALL_GRASS);
-    fillRect(g, 1, 32, 5, 5, T.TREE); g[31][5] = T.SIGN; g[30][8] = T.FLOWER; g[30][9] = T.FLOWER;
+    // Carrer dels Dominics (y:24..29) & Montjuïc (y:30..36)
+    fillRect(g, 1, 24, 10, 13, T.GRASS);
+    fillRect(g, 1, 24, 10, 1, T.SIDEWALK);
+    fillRect(g, 2, 25, 8, 1, T.ROOF_BLUE);
+    fillRect(g, 2, 26, 8, 1, T.WALL_BRICK);
+    g[26][3] = T.WINDOW; g[26][6] = T.WINDOW; g[26][8] = T.WINDOW;
+    fillRect(g, 1, 27, 10, 1, T.SIDEWALK);
+    g[27][3] = T.SIGN;
+    fillRect(g, 5, 28, 2, 4, T.PATH_GRAVEL);
+    fillRect(g, 2, 28, 3, 2, T.TALL_GRASS); fillRect(g, 7, 28, 3, 2, T.TALL_GRASS);
+    fillRect(g, 2, 30, 3, 2, T.TALL_GRASS); fillRect(g, 7, 30, 3, 2, T.TALL_GRASS);
+    fillRect(g, 1, 32, 5, 5, T.TREE); g[31][5] = T.SIGN; g[32][8] = T.FLOWER; g[32][9] = T.FLOWER;
 
     fillRect(g, 6, 34, 37, 1, T.SIDEWALK); fillRect(g, 6, 35, 37, 2, T.SAND);
     [8, 14, 20, 26, 32, 38].forEach((px) => { g[34][px] = T.PALM; });
@@ -127,7 +141,10 @@ window.MAP_DATA = (function () {
     fillRect(g, 11, 8, 2, 10, T.PATH_GRAVEL); fillRect(g, 3, 9, 18, 1, T.PATH_GRAVEL); fillRect(g, 18, 5, 2, 5, T.PATH_GRAVEL);
     fillRect(g, 9, 3, 7, 2, T.ROOF_RED); fillRect(g, 9, 5, 7, 3, T.WALL_BRICK);
     g[6][10] = T.WINDOW; g[6][14] = T.WINDOW; g[7][12] = T.DOOR; g[8][10] = T.FLOWER; g[8][14] = T.FLOWER; g[8][13] = T.SIGN;
-    fillRect(g, 17, 4, 5, 4, T.PATH_GRAVEL); g[4][17] = T.FLOWER; g[4][21] = T.FLOWER; g[7][17] = T.FLOWER; g[7][21] = T.FLOWER; g[5][21] = T.SIGN;
+    // Ermita de l'Erola (nord-est de Viladrau)
+    fillRect(g, 17, 4, 5, 4, T.PATH_GRAVEL);
+    g[3][18] = T.FLOWER; g[3][19] = T.ERMITA; g[3][20] = T.FLOWER;
+    g[4][17] = T.FLOWER; g[4][21] = T.FLOWER; g[7][17] = T.FLOWER; g[7][21] = T.FLOWER; g[5][21] = T.SIGN;
     fillRect(g, 3, 10, 3, 2, T.WATER); g[10][6] = T.BENCH; g[11][6] = T.SIGN; g[6][3] = T.FLOWER; g[6][6] = T.FLOWER;
     fillRect(g, 2, 13, 5, 4, T.TALL_GRASS); fillRect(g, 16, 12, 5, 5, T.TALL_GRASS);
     g[17][10] = T.SIGN; g[12][14] = T.BENCH; g[12][15] = T.FLOWER;
@@ -161,10 +178,12 @@ window.MAP_DATA = (function () {
     if (y >= 34) return "Platja Barceloneta";
     if (x <= 11 && y <= 12) return "Parc Güell · Collserola";
     if (x <= 11 && y <= 22) return "Lluïsos de Gràcia";
-    if (x <= 11 && y >= 23) return "Montjuïc";
+    if (x <= 11 && y >= 23 && y <= 29) return "Carrer dels Dominics";
+    if (x <= 11 && y >= 30) return "Montjuïc";
     if (x >= 14 && x <= 25 && y <= 13) return "Aguilar 17 · Font d'en Fargues";
     if (x >= 26 && y <= 13) return "Parc del Guinardó";
     if (x >= 14 && x <= 22 && y <= 22) return "Bar Font d'en Fargues";
+    if (x >= 25 && x <= 32 && y >= 15 && y <= 21) return "Carrer de Jaume Càncer";
     if (x >= 25 && x <= 32 && y >= 24 && y <= 31) return "Sagrada Família";
     if (x >= 14 && x <= 32 && y >= 22) return "L'Eixample";
     if (x >= 35 && y >= 24) return "Metro Maragall";
@@ -175,7 +194,9 @@ window.MAP_DATA = (function () {
   function getWildZone(mapId, x, y) {
     if (mapId === "viladrau") return "viladrau";
     if (x <= 12 && y <= 14) return "parc_guell";
-    if (x <= 12 && y >= 22) return "montjuic";
+    if (x <= 12 && y >= 24 && y <= 29) return "dominics";
+    if (x <= 12 && y >= 30) return "montjuic";
+    if (x >= 25 && x <= 32 && y >= 15 && y <= 21) return "jaume_cancer";
     return "guinardo";
   }
 
@@ -195,17 +216,19 @@ window.MAP_DATA = (function () {
         { x: 17, y: 12, type: "moto", label: "Moto" }
       ],
       signs: [
-        { x: 21, y: 2, text: () => "↑ CARRETERA DE VILADRAU (MONTSENY) — Creua l'arc cap al nord per visitar la Nené, en Pare Miquel, l'Erola, en Magí, en Guifré i els avis!" },
-        { x: 17, y: 10, text: () => "CARRER D'AGUILAR, 17 — Casa Pairó! A dalt hi viuen la Tieta Glòria, l'Adam i en Jon. Al jardí tens la Barbacoa, la bici i la MOTO!" },
-        { x: 26, y: 11, text: () => "PARC DEL GUINARDÓ — Busca la Vera i la cosina Roser! A l'herba alta hi juguen l'Ona, la Maia, en Martí, la Blanca i en Lluís!" },
-        { x: 17, y: 20, text: () => "BAR FONT D'EN FARGUES — Dins hi ha en Miquel Jr. i en Gerard el Colador!" },
-        { x: 5, y: 19, text: () => "PLAÇA DEL NORD — LLUÏSOS DE GRÀCIA (1855). Entra a veure la Núria, l'Adrià, en Max i la colla!" },
+        { x: 21, y: 2, text: () => "↑ CARRETERA DE VILADRAU (MONTSENY) — Visita la casa de la Nené i en Pare Miquel (antiga casa de l'Àvia Roser i l'Avi Manel), la gossa Lynn, l'Erola i en Magí (de NY), i l'Ermita de l'Erola!" },
+        { x: 17, y: 10, text: () => "CARRER D'AGUILAR, 17 — Casa històrica de l'Àvia Magda i l'Avi Miquel! A dalt hi viuen la Tieta Glòria, l'Adam i en Jon, i a baix en Miquel i família. Al jardí tens la Barbacoa, la bici i la MOTO!" },
+        { x: 26, y: 11, text: () => "PARC DEL GUINARDÓ — A l'herba alta hi passegen en Martí, la Blanca i en Lluís! Just al sud tens Carrer de Jaume Càncer!" },
+        { x: 17, y: 20, text: () => "BAR FONT D'EN FARGUES — Dins hi ha en Gerard el Colador bloquejant el Tallat de Civada de la Gemma!" },
+        { x: 26, y: 18, text: () => "CARRER DE JAUME CÀNCER — Aquí viuen la Tieta Isa, en Coro, la Roser, la Júlia i en Manel! Al jardí d'aquí davant hi juguen l'Ona, la Maia, en Nil i la Gina!" },
+        { x: 5, y: 19, text: () => "PLAÇA DEL NORD — LLUÏSOS DE GRÀCIA (1855). Entra a veure la Núria i l'Adrià (vinguts de Londres!), en Max i la colla!" },
         { x: 18, y: 30, text: () => "L'EIXAMPLE — Illes amb xamfrans! Per aquí passegen la Tieta Eli, la Marteta, la Tieta Magda i en Rafa." },
-        { x: 28, y: 29, text: () => "BASÍLICA DE LA SAGRADA FAMÍLIA — Aquí t'esperen la Georgina, la Tieta Isa i en Coro!" },
+        { x: 28, y: 29, text: () => "BASÍLICA DE LA SAGRADA FAMÍLIA — Aquí t'espera la Georgina!" },
         { x: 36, y: 19, text: () => "PASSEIG MARAGALL -> La Gemma espera el seu Tallat de Civada; al sud, l'Inspector Víctor!" },
-        { x: 5, y: 10, text: () => "PARC GÜELL / COLLSEROLA — Al mirador brilla el record d'en Tió David; a l'herba juguen l'Aleu, en Quim, en Bernat, en Pau i la Vega!" },
-        { x: 5, y: 31, text: () => "MONTJUÏC — La Tieta Terry i en Pablo passegen per aquí. A l'herba alta hi trobaràs en Pere, Isabel, Teresa, Iu, Paty, Jan, la rara Tieta Carmen i en Manolo!" },
-        { x: 23, y: 35, text: () => "PLATJA DE LA BARCELONETA — En Jordi, l'Ester, la Mar i en Javin gaudeixen del sol vora el mar!" }
+        { x: 5, y: 10, text: () => "PARC GÜELL / COLLSEROLA — Al mirador brilla en Tió David; aquí han vingut la Paula i en Luis (de Luxemburg) i a l'herba juguen l'Aleu i en Quim (de Londres) i en Bernat, en Pau i la Vega!" },
+        { x: 3, y: 27, text: () => "CARRER DELS DOMINICS — Aquí viuen la Tieta Terry, en Pablo, la Mar i en Javin! Al jardí del costat hi trobaràs en Pere, la Isabel, la Teresa, l'Iu, la Paty i en Jan!" },
+        { x: 5, y: 31, text: () => "MONTJUÏC — A l'herba alta s'amaguen els Mikemons més rars: la Tieta Carmen i el llegendari rebel Manolo!" },
+        { x: 23, y: 35, text: () => "PLATJA DE LA BARCELONETA — En Jordi i l'Ester gaudeixen del sol vora el mar!" }
       ],
       pickups: [
         { id: "pickup_park_botifarra", x: 39, y: 7, itemId: "botifarra", qty: 2 },
@@ -215,30 +238,33 @@ window.MAP_DATA = (function () {
         { id: "pickup_montjuic_balls", x: 9, y: 31, itemId: "mikeball", qty: 10 }
       ],
       npcs: [
+        { id: "npc_avia_magda", familyId: "avia_magda", name: "Àvia Magda", spriteKey: "avia_magda", x: 15, y: 12, dir: "down", type: "recruit_talk" },
+        { id: "npc_avi_miquel", familyId: "avi_miquel", name: "Avi Miquel", spriteKey: "avi_miquel", x: 16, y: 12, dir: "down", type: "recruit_talk" },
         { id: "npc_jon", familyId: "jon", name: "Jon", spriteKey: "jon", x: 20, y: 12, dir: "down", type: "recruit_talk" },
         { id: "npc_gloria", familyId: "gloria", name: "Tieta Glòria", spriteKey: "gloria", x: 21, y: 12, dir: "down", type: "recruit_talk" },
         { id: "npc_adam", familyId: "adam", name: "Adam", spriteKey: "adam", x: 22, y: 12, dir: "down", type: "recruit_talk" },
-        { id: "npc_vera", familyId: "vera", name: "Vera", spriteKey: "vera", x: 31, y: 8, dir: "down", type: "recruit_talk" },
-        { id: "npc_roser_cosina", familyId: "roser_cosina", name: "Roser", spriteKey: "roser_cosina", x: 36, y: 8, dir: "down", type: "recruit_talk" },
         { id: "npc_david", familyId: "david", name: "Tió David", spriteKey: "david", x: 6, y: 4, dir: "down", type: "recruit_blessing" },
         { id: "npc_paula", familyId: "paula", name: "Paula", spriteKey: "paula", x: 7, y: 5, dir: "down", type: "recruit_talk" },
         { id: "npc_luis", familyId: "luis", name: "Luis", spriteKey: "luis", x: 8, y: 5, dir: "down", type: "recruit_talk" },
-        { id: "npc_eli", familyId: "eli", name: "Tieta Eli", spriteKey: "eli", x: 27, y: 20, dir: "down", type: "recruit_talk" },
-        { id: "npc_marteta", familyId: "marteta", name: "Marteta", spriteKey: "marteta", x: 29, y: 20, dir: "down", type: "recruit_talk" },
+        { id: "npc_isa", familyId: "isa", name: "Tieta Isa", spriteKey: "isa", x: 27, y: 18, dir: "down", type: "recruit_talk" },
+        { id: "npc_coro", familyId: "coro", name: "Coro", spriteKey: "coro", x: 28, y: 18, dir: "down", type: "recruit_talk" },
+        { id: "npc_roser_cosina", familyId: "roser_cosina", name: "Roser", spriteKey: "roser_cosina", x: 29, y: 18, dir: "down", type: "recruit_talk" },
+        { id: "npc_julia", familyId: "julia", name: "Júlia", spriteKey: "julia", x: 30, y: 18, dir: "down", type: "recruit_talk" },
+        { id: "npc_manel_julia", familyId: "manel_julia", name: "Manel", spriteKey: "manel_julia", x: 31, y: 18, dir: "down", type: "recruit_talk" },
+        { id: "npc_eli", familyId: "eli", name: "Tieta Eli", spriteKey: "eli", x: 17, y: 24, dir: "down", type: "recruit_talk" },
+        { id: "npc_marteta", familyId: "marteta", name: "Marteta", spriteKey: "marteta", x: 19, y: 24, dir: "down", type: "recruit_talk" },
         { id: "npc_tieta_magda", familyId: "tieta_magda", name: "Tieta Magda", spriteKey: "tieta_magda", x: 17, y: 30, dir: "down", type: "recruit_talk" },
         { id: "npc_rafa", familyId: "rafa", name: "Rafa", spriteKey: "rafa", x: 19, y: 30, dir: "down", type: "recruit_talk" },
         { id: "npc_georgina", familyId: "georgina", name: "Georgina", spriteKey: "georgina", x: 26, y: 29, dir: "down", type: "recruit_talk" },
-        { id: "npc_isa", familyId: "isa", name: "Tieta Isa", spriteKey: "isa", x: 27, y: 30, dir: "down", type: "recruit_talk" },
-        { id: "npc_coro", familyId: "coro", name: "Coro", spriteKey: "coro", x: 28, y: 30, dir: "down", type: "recruit_talk" },
         { id: "npc_gemma", familyId: "gemma", name: "Gemma", spriteKey: "gemma", x: 37, y: 20, dir: "down", type: "recruit_item" },
         { id: "npc_victor", bossId: "inspector_victor", name: "Inspector Víctor", spriteKey: "warden_victor", x: 38, y: 24, dir: "up", type: "final_boss" },
         { id: "npc_celebration", name: "Trofeu de Celebració", spriteKey: "trophy", x: 39, y: 28, dir: "down", type: "celebration" },
-        { id: "npc_terry", familyId: "terry", name: "Tieta Terry", spriteKey: "terry", x: 5, y: 28, dir: "down", type: "recruit_talk" },
-        { id: "npc_pablo", familyId: "pablo", name: "Pablo", spriteKey: "pablo", x: 6, y: 28, dir: "down", type: "recruit_talk" },
+        { id: "npc_terry", familyId: "terry", name: "Tieta Terry", spriteKey: "terry", x: 5, y: 27, dir: "down", type: "recruit_talk" },
+        { id: "npc_pablo", familyId: "pablo", name: "Pablo", spriteKey: "pablo", x: 6, y: 27, dir: "down", type: "recruit_talk" },
+        { id: "npc_mar", familyId: "mar", name: "Mar", spriteKey: "mar", x: 8, y: 27, dir: "down", type: "recruit_talk" },
+        { id: "npc_javin", familyId: "javin", name: "Javin", spriteKey: "javin", x: 9, y: 27, dir: "down", type: "recruit_talk" },
         { id: "npc_jordi", familyId: "jordi", name: "Jordi", spriteKey: "jordi", x: 12, y: 35, dir: "down", type: "recruit_talk" },
-        { id: "npc_ester", familyId: "ester", name: "Ester", spriteKey: "ester", x: 13, y: 35, dir: "down", type: "recruit_talk" },
-        { id: "npc_mar", familyId: "mar", name: "Mar", spriteKey: "mar", x: 28, y: 35, dir: "down", type: "recruit_talk" },
-        { id: "npc_javin", familyId: "javin", name: "Javin", spriteKey: "javin", x: 29, y: 35, dir: "down", type: "recruit_talk" }
+        { id: "npc_ester", familyId: "ester", name: "Ester", spriteKey: "ester", x: 13, y: 35, dir: "down", type: "recruit_talk" }
       ]
     },
     viladrau: {
@@ -250,9 +276,9 @@ window.MAP_DATA = (function () {
       ],
       interactables: [],
       signs: [
-        { x: 13, y: 8, text: () => "CASA DE LA NENÉ I EN PARE MIQUEL — Viladrau (Montseny). Entra a saludar els pares, descansar i recarregar Mikeballs!" },
-        { x: 21, y: 5, text: () => "MIRADOR DE LES ESTRELLES — Un racó màgic del Montseny dedicat a en Guifré (2023), l'estrella de la família." },
-        { x: 6, y: 11, text: () => "FONT DE VILADRAU — Aigua fresca del Montseny! Pels boscos del sud hi juguen en Nil i la Gina." },
+        { x: 13, y: 8, text: () => "CASA DE LA NENÉ I EN PARE MIQUEL — La casa històrica de l'Àvia Roser i l'Avi Manel a Viladrau! Entra a saludar els pares, la gossa Lynn i descansar!" },
+        { x: 21, y: 5, text: () => "ERMITA DE L'EROLA (VILADRAU) — Un racó de pau al Montseny on brilla per sempre en Guifré (2023), l'estrella de l'Erola i de tota la família." },
+        { x: 6, y: 11, text: () => "FONT DE VILADRAU — Aigua fresca del Montseny! Al prat del nord hi brillen els records d'en Plank i en Darwin, els gossos de la casa." },
         { x: 10, y: 17, text: () => "↓ CAP A BARCELONA — Carretera directa en moto fins a Collserola i Carrer d'Aguilar, 17!" }
       ],
       pickups: [
@@ -260,22 +286,21 @@ window.MAP_DATA = (function () {
         { id: "pickup_viladrau_botifarra", x: 20, y: 14, itemId: "botifarra", qty: 2 }
       ],
       npcs: [
+        { id: "npc_lynn", familyId: "lynn", name: "Lynn", spriteKey: "lynn", x: 11, y: 8, dir: "down", type: "recruit_talk" },
+        { id: "npc_plank", familyId: "plank", name: "Plank", spriteKey: "plank", x: 4, y: 7, dir: "down", type: "recruit_blessing" },
+        { id: "npc_darwin", familyId: "darwin", name: "Darwin", spriteKey: "darwin", x: 5, y: 7, dir: "down", type: "recruit_blessing" },
         { id: "npc_erola", familyId: "erola", name: "Erola", spriteKey: "erola", x: 8, y: 9, dir: "down", type: "recruit_talk" },
         { id: "npc_magi", familyId: "magi", name: "Magí", spriteKey: "magi", x: 9, y: 9, dir: "down", type: "recruit_talk" },
-        { id: "npc_guifre", familyId: "guifre", name: "Guifré", spriteKey: "guifre", x: 19, y: 6, dir: "down", type: "recruit_blessing" },
-        { id: "npc_avia_magda", familyId: "avia_magda", name: "Àvia Magda", spriteKey: "avia_magda", x: 4, y: 7, dir: "down", type: "recruit_talk" },
-        { id: "npc_avi_miquel", familyId: "avi_miquel", name: "Avi Miquel", spriteKey: "avi_miquel", x: 5, y: 7, dir: "down", type: "recruit_talk" },
+        { id: "npc_guifre", familyId: "guifre", name: "Guifré", spriteKey: "guifre", x: 19, y: 5, dir: "down", type: "recruit_blessing" },
         { id: "npc_avia_roser", familyId: "avia_roser", name: "Àvia Roser", spriteKey: "avia_roser", x: 15, y: 10, dir: "down", type: "recruit_talk" },
-        { id: "npc_avi_manel", familyId: "avi_manel", name: "Avi Manel", spriteKey: "avi_manel", x: 16, y: 10, dir: "down", type: "recruit_talk" },
-        { id: "npc_julia", familyId: "julia", name: "Júlia", spriteKey: "julia", x: 8, y: 14, dir: "down", type: "recruit_talk" },
-        { id: "npc_manel_julia", familyId: "manel_julia", name: "Manel", spriteKey: "manel_julia", x: 9, y: 14, dir: "down", type: "recruit_talk" }
+        { id: "npc_avi_manel", familyId: "avi_manel", name: "Avi Manel", spriteKey: "avi_manel", x: 16, y: 10, dir: "down", type: "recruit_talk" }
       ]
     },
     viladrau_house: {
       id: "viladrau_house", name: "Casa dels Pares (Viladrau)", width: 12, height: 10, tiles: buildHouse(), hasEncounters: false,
       warps: [{ x: 5, y: 8, toMap: "viladrau", toX: 12, toY: 8, dir: "down" }, { x: 6, y: 8, toMap: "viladrau", toX: 12, toY: 8, dir: "down" }],
       interactables: [{ x: 3, y: 2, type: "heal", label: "Cuina de Viladrau" }, { x: 7, y: 3, type: "heal", label: "Sofà" }, { x: 8, y: 3, type: "heal", label: "Sofà" }, { x: 10, y: 2, type: "family_box", label: "PC Mikemon" }],
-      signs: [{ x: 9, y: 2, text: () => "Fotos de tota la família Pairó al saló de Viladrau! La cuina de la Nené cura al 100% i recarrega 20 Mikeballs." }],
+      signs: [{ x: 9, y: 2, text: () => "Fotos de l'Àvia Roser, l'Avi Manel, la Lynn, en Plank i en Darwin al saló de Viladrau! La cuina de la Nené cura al 100% i recarrega 20 Mikeballs." }],
       pickups: [],
       npcs: [
         { id: "npc_nene", familyId: "nene", name: "Nené", spriteKey: "nene", x: 4, y: 5, dir: "down", type: "recruit_talk" },
@@ -286,8 +311,12 @@ window.MAP_DATA = (function () {
       id: "house", name: "Aguilar 17 (Casa Pairó)", width: 12, height: 10, tiles: buildHouse(), hasEncounters: false,
       warps: [{ x: 5, y: 8, toMap: "overworld", toX: 18, toY: 9, dir: "down" }, { x: 6, y: 8, toMap: "overworld", toX: 18, toY: 9, dir: "down" }],
       interactables: [{ x: 3, y: 2, type: "heal", label: "Cuina" }, { x: 7, y: 3, type: "heal", label: "Sofà" }, { x: 8, y: 3, type: "heal", label: "Sofà" }, { x: 10, y: 2, type: "family_box", label: "PC Mikemon" }],
-      signs: [{ x: 9, y: 2, text: () => "Prestatgeria d'Aguilar 17 plena de receptes, fotos dels Lluïsos de Gràcia i de tota la gran família Pairó!" }],
-      pickups: [], npcs: []
+      signs: [{ x: 9, y: 2, text: () => "Prestatgeria d'Aguilar 17 — la històrica casa de l'Àvia Magda i l'Avi Miquel, ara plena de receptes d'en Miquel i fotos de tota la família!" }],
+      pickups: [],
+      npcs: [
+        { id: "npc_vera", familyId: "vera", name: "Vera", spriteKey: "vera", x: 3, y: 5, dir: "right", type: "recruit_talk" },
+        { id: "npc_miquel_jr", familyId: "miquel_jr", name: "Miquel Jr.", spriteKey: "miquel_jr", x: 8, y: 5, dir: "left", type: "recruit_spar" }
+      ]
     },
     cafe: {
       id: "cafe", name: "Bar Font d'en Fargues", width: 14, height: 12, tiles: buildCafe(), hasEncounters: false,
@@ -296,8 +325,7 @@ window.MAP_DATA = (function () {
       npcs: [
         { id: "npc_barista", name: "Cambrera Laia", spriteKey: "barista", x: 6, y: 2, dir: "down", type: "barista" },
         { id: "npc_gerard", bossId: "gerard", name: "Gerard el Colador", spriteKey: "gerald", x: 6, y: 4, dir: "down", type: "mini_boss" },
-        { id: "npc_miquel_jr", familyId: "miquel_jr", name: "Miquel Jr.", spriteKey: "miquel_jr", x: 10, y: 7, dir: "left", type: "recruit_spar" },
-        { id: "npc_lluisos_bar", name: "Colla dels Lluïsos", spriteKey: "walker", x: 3, y: 7, dir: "right", type: "chat", lines: ["COLLA DELS LLUÏSOS: Eeei Miquel! Als Lluïsos de Gràcia (a l'oest) t'esperen la Núria, l'Adrià i en Max!", "Després pugem en moto fins a Aguilar 17 per la teva Barbacoa!"] }
+        { id: "npc_lluisos_bar", name: "Colla dels Lluïsos", spriteKey: "walker", x: 3, y: 7, dir: "right", type: "chat", lines: ["COLLA DELS LLUÏSOS: Eeei Miquel! Als Lluïsos de Gràcia (a l'oest) t'esperen la Núria i l'Adrià, acabats d'arribar de Londres, amb en Max!", "I just a l'est, a Carrer de Jaume Càncer, hi tens tota la família de la Tieta Isa!"] }
       ]
     },
     lluisos: {
@@ -309,7 +337,7 @@ window.MAP_DATA = (function () {
         { id: "npc_adria", familyId: "adria", name: "Adrià", spriteKey: "adria", x: 10, y: 5, dir: "down", type: "recruit_talk" },
         { id: "npc_max", familyId: "max", name: "Max", spriteKey: "max", x: 8, y: 7, dir: "left", type: "recruit_talk" },
         { id: "npc_lluisos_amic1", name: "Amics dels Lluïsos", spriteKey: "walker", x: 5, y: 5, dir: "down", type: "chat", lines: ["AMICS DELS LLUÏSOS: Eeei Miquel! Benvingut a la pista coberta dels Lluïsos de Gràcia!", "Quan derrotis l'Inspector Víctor a Metro Maragall, pugem tota la colla cap a Aguilar 17 a menjar botifarres!"] },
-        { id: "npc_lluisos_amic2", name: "Equip Lluïsos", spriteKey: "barista", x: 3, y: 5, dir: "right", type: "chat", lines: ["EQUIP LLUÏSOS: Has pujat ja en moto fins a VILADRAU (per l'arc del nord de Collserola)?", "Allà t'esperen la Nené, en Pare Miquel, l'Erola, en Magí, en Guifré i els quatre avis!"] }
+        { id: "npc_lluisos_amic2", name: "Equip Lluïsos", spriteKey: "barista", x: 3, y: 5, dir: "right", type: "chat", lines: ["EQUIP LLUÏSOS: Has pujat ja en moto fins a VILADRAU (per l'arc del nord de Collserola)?", "Allà t'esperen la Nené, en Pare Miquel, la Lynn, l'Erola i en Magí (de Nova York), l'Ermita de l'Erola amb en Guifré i els avis Roser i Manel!"] }
       ]
     }
   };

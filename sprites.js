@@ -113,6 +113,15 @@ window.SpriteEngine = (function () {
       case T.BOOKSHELF: rect(0, 0, 16, 16, "#694122"); rect(2, 2, 3, 5, "#d94e4e"); rect(5, 2, 3, 5, "#4e89d9"); rect(8, 2, 3, 5, "#4ec46a"); rect(11, 2, 3, 5, "#e6b84c"); rect(2, 9, 4, 5, "#8f5ec4"); rect(7, 9, 3, 5, "#d97a4e"); rect(11, 9, 3, 5, "#4ec4c4"); break;
       case T.PLANT: rect(0, 0, 16, 16, "#cfa16b"); rect(5, 10, 6, 5, "#b55d38"); rect(4, 3, 8, 7, "#2d8a3e"); rect(6, 1, 4, 4, "#52bd59"); break;
       case T.EXIT_MAT: rect(0, 0, 16, 16, "#cfa16b"); rect(1, 3, 14, 10, "#d46a3e"); rect(2, 4, 12, 8, "#f09c5a"); rect(6, 7, 4, 2, "#fff5d6"); break;
+      case T.ERMITA:
+        rect(0, 0, 16, 16, "#78c850");
+        // Campanar d'espadanya & stone chapel of Ermita de l'Erola
+        rect(6, 0, 4, 4, "#c9bfa8"); rect(7, 1, 2, 2, "#5c4d3c"); rect(7, 1, 2, 1, "#f4c430");
+        rect(2, 4, 12, 3, "#a84432"); rect(3, 3, 10, 2, "#c95b45");
+        rect(2, 7, 12, 8, "#dfd6c3"); rect(2, 7, 12, 1, "#b0a590");
+        rect(6, 10, 4, 5, "#6b4423"); rect(7, 9, 2, 1, "#6b4423");
+        rect(3, 9, 2, 2, "#75c9f0"); rect(11, 9, 2, 2, "#75c9f0");
+        break;
       default: rect(0, 0, 16, 16, "#78c850");
     }
     tileCache.set(key, c); return c;
@@ -179,6 +188,31 @@ window.SpriteEngine = (function () {
     }
     if (spriteKey === "guifre") {
       drawPixelArt(ctx, [".......YY.......","......YWWY......",".....YYWWYY.....","..YYYYWWWWYYYY..","...YWWWWWWWWY...","....YYWWWWYY....",".....YWWWWY.....","....YYWYYWYY....","...YY..YY..YY...","................"], { Y: "#f4c430", W: "#fffbe0" }, x, y + 4, scale);
+      return;
+    }
+    if (["lynn", "plank", "darwin"].includes(spriteKey)) {
+      const dogPal = spriteKey === "lynn"
+        ? { F: "#d49452", D: "#8f5928", W: "#fff3df", C: "#d94e4e", K: "#1c2026" }
+        : spriteKey === "plank"
+        ? { F: "#e6c687", D: "#b08c4f", W: "#fff9eb", C: "#f4c430", K: "#1c2026" }
+        : { F: "#7d5538", D: "#4a301d", W: "#f2dec4", C: "#4ea8de", K: "#1c2026" };
+      drawPixelArt(ctx, [
+        "................",
+        "................",
+        "....DD....DD....",
+        "...DFFD..DFFD...",
+        "...DFFFFFFFFD...",
+        "...DFKFFFFKFD...",
+        "...DFFFKKFFFD...",
+        "....DWWKKWWD....",
+        ".....CCCCCC.....",
+        "...FFFFFFFFFF.F.",
+        "..FFFFFFFFFFFF..",
+        "..FFFFWWWWFFF...",
+        "...FF......FF...",
+        "...DD......DD...",
+        "................"
+      ], dogPal, x, y + 2, scale);
       return;
     }
     const mode = vehicle === true ? "bike" : (vehicle || "foot"), pal = CHAR_PALETTES[spriteKey] || hashPalette(spriteKey || "npc");
@@ -306,6 +340,47 @@ window.SpriteEngine = (function () {
     ctx.fillStyle = accentColor || "#2a9d8f"; ctx.fillRect(x - 1.5, y - 1.5, size + 3, size + 3); ctx.restore();
   }
 
+  function drawHdDogPortrait(ctx, key, typeColor, x, y, size) {
+    const pal = key === "lynn"
+      ? { fur: "#d49452", ear: "#8f5928", muzzle: "#fff3df", collar: "#d94e4e", halo: false }
+      : key === "plank"
+      ? { fur: "#e6c687", ear: "#b08c4f", muzzle: "#fff9eb", collar: "#f4c430", halo: true }
+      : { fur: "#7d5538", ear: "#4a301d", muzzle: "#f2dec4", collar: "#4ea8de", halo: true };
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, size, size); ctx.clip();
+    const grad = ctx.createLinearGradient(x, y, x, y + size);
+    grad.addColorStop(0, "#fdfdf8"); grad.addColorStop(1, typeColor ? typeColor + "33" : "#d8ece7");
+    ctx.fillStyle = grad; ctx.fillRect(x, y, size, size);
+    const u = size / 64;
+    // Body & collar
+    ctx.fillStyle = pal.fur; ctx.beginPath(); ctx.roundRect(x + 15 * u, y + 41 * u, 34 * u, 26 * u, 10 * u); ctx.fill();
+    ctx.strokeStyle = "#1c242b"; ctx.lineWidth = Math.max(1.2, 1.3 * u); ctx.stroke();
+    ctx.fillStyle = pal.collar; ctx.fillRect(x + 21 * u, y + 39 * u, 22 * u, 5 * u);
+    ctx.fillStyle = "#ffe066"; ctx.beginPath(); ctx.arc(x + 32 * u, y + 45 * u, 3 * u, 0, Math.PI * 2); ctx.fill();
+    // Floppy ears
+    ctx.fillStyle = pal.ear;
+    ctx.beginPath(); ctx.ellipse(x + 16 * u, y + 28 * u, 6 * u, 11 * u, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x + 48 * u, y + 28 * u, 6 * u, 11 * u, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Head
+    ctx.fillStyle = pal.fur; ctx.beginPath(); ctx.arc(x + 32 * u, y + 26 * u, 14.5 * u, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Muzzle
+    ctx.fillStyle = pal.muzzle; ctx.beginPath(); ctx.ellipse(x + 32 * u, y + 32 * u, 9 * u, 6.5 * u, 0, 0, Math.PI * 2); ctx.fill();
+    // Eyes
+    ctx.fillStyle = "#1c242b"; ctx.beginPath(); ctx.arc(x + 26 * u, y + 24 * u, 2.5 * u, 0, Math.PI * 2); ctx.arc(x + 38 * u, y + 24 * u, 2.5 * u, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(x + 25 * u, y + 22.5 * u, 1.4 * u, 1.4 * u); ctx.fillRect(x + 37 * u, y + 22.5 * u, 1.4 * u, 1.4 * u);
+    // Nose & happy mouth/tongue
+    ctx.fillStyle = "#1c242b"; ctx.beginPath(); ctx.ellipse(x + 32 * u, y + 29.5 * u, 3.4 * u, 2.3 * u, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#1c242b"; ctx.lineWidth = Math.max(1.1, 1.2 * u);
+    ctx.beginPath(); ctx.moveTo(x + 32 * u, y + 31.8 * u); ctx.lineTo(x + 32 * u, y + 34.5 * u); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x + 29 * u, y + 34 * u, 3 * u, 0, Math.PI * 0.85); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x + 35 * u, y + 34 * u, 3 * u, Math.PI * 0.15, Math.PI); ctx.stroke();
+    ctx.fillStyle = "#f28482"; ctx.beginPath(); ctx.ellipse(x + 32 * u, y + 36.8 * u, 2.3 * u, 2.8 * u, 0, 0, Math.PI * 2); ctx.fill();
+    if (pal.halo) {
+      ctx.strokeStyle = "#f4c430"; ctx.lineWidth = 2.2 * u; ctx.beginPath(); ctx.ellipse(x + 32 * u, y + 7.5 * u, 11 * u, 3 * u, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#ffe66d"; ctx.beginPath(); ctx.arc(x + 11 * u, y + 12 * u, 2.2 * u, 0, Math.PI * 2); ctx.arc(x + 53 * u, y + 14 * u, 2.5 * u, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
   function drawBattleSprite(ctx, unit, x, y, size = 68) {
     const fd = window.FAMILY_DATA, accent = unit && unit.type && fd.typeColors[unit.type] ? fd.typeColors[unit.type] : "#2a9d8f";
     if (unit && unit.spritePath) {
@@ -320,8 +395,10 @@ window.SpriteEngine = (function () {
     }
     const wildArt = unit && WILD_ART[unit.spriteKey];
     if (wildArt) { ctx.save(); ctx.imageSmoothingEnabled = false; drawPixelArt(ctx, wildArt.grid, wildArt.pal, x, y, size / 16); ctx.restore(); return; }
+    const key = (unit && (unit.spriteKey || unit.id || unit.name)) || "npc";
     drawCardFrame(ctx, x, y, size, accent);
-    drawHdHumanPortrait(ctx, (unit && (unit.spriteKey || unit.id || unit.name)) || "npc", accent, x, y, size);
+    if (["lynn", "plank", "darwin"].includes(key)) { drawHdDogPortrait(ctx, key, accent, x, y, size); return; }
+    drawHdHumanPortrait(ctx, key, accent, x, y, size);
   }
 
   function drawMikeball(ctx, cx, cy, r = 13, tilt = 0, locked = false) {

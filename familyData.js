@@ -73,19 +73,19 @@ window.FAMILY_DATA = (function () {
     }),
     makeMember({
       id: "vera", name: "Vera", title: "Filla (8 anys)", branch: "Casa Pairó",
-      type: "BERENAR", recruitLocation: "Parc del Guinardó",
+      type: "BERENAR", recruitLocation: "Aguilar 17 (casa)",
       startLevel: 5, baseStats: { hp: 37, atk: 15, def: 12, spd: 15 },
-      bio: "8 anys! Imparable al Parc del Guinardó entre tombarelles i purpurina.",
+      bio: "8 anys! Imparable entre tombarelles i purpurina. Sempre a punt amb en Guillem i en Miquel Jr.!",
       dialogue: {
         beforeJoin: [
-          "VERA: Papa! Quina sort que hagis vingut amb en Guillem al Parc del Guinardó!",
+          "VERA: Papa! Quina sort que hagis agafat en Guillem! Abans de sortir d'Aguilar 17 m'has d'agafar a mi i a en Miquel Jr.!",
           "L'Inspector Víctor ha tallat el Metro Maragall abans de la teva Barbacoa Familiar!",
-          "Captura'm amb una Mikeball i anem junts a rescatar tota la família!"
+          "Captura'm amb una Mikeball i els tres fills t'acompanyarem a rescatar tota la família!"
         ],
         afterJoin: "La VERA (8 anys) s'ha unit al teu equip de Mikemon!"
       },
       moves: [
-        { name: "Roda Gimnàstica", type: "CAOS", power: 54, accuracy: 94, flavor: "fa tres tombarelles seguides pel Parc del Guinardó!" },
+        { name: "Roda Gimnàstica", type: "CAOS", power: 54, accuracy: 94, flavor: "fa tres tombarelles seguides pel menjador d'Aguilar 17!" },
         { name: "Si Us Plau Papa", type: "BERENAR", power: 0, accuracy: 95, statusEffect: "GUILT", statusChance: 100, flavor: "posa uns ulls irresistibles que desarmen tothom!" },
         { name: "Pols Purpurina", type: "BERENAR", power: 48, accuracy: 95, statusEffect: "CONF", statusChance: 45, flavor: "omple de purpurina brillant fins i tot el rival!" },
         { name: "Berenar Secret", type: "BERENAR", power: 0, accuracy: 100, healPercent: 0.48, cureStatus: true, flavor: "treu un entrepà de xocolata de la motxilla!" }
@@ -93,25 +93,25 @@ window.FAMILY_DATA = (function () {
     }),
     makeMember({
       id: "miquel_jr", name: "Miquel Jr.", title: "Fill Gran (12 anys)", branch: "Casa Pairó",
-      type: "ACUDIT", recruitMethod: "spar", recruitLocation: "Bar Font d'en Fargues",
-      startLevel: 6, baseStats: { hp: 42, atk: 16, def: 13, spd: 14 },
-      bio: "12 anys! Campió de la consola, rei dels mems i crac de la pilota.",
+      type: "ACUDIT", recruitMethod: "spar", recruitLocation: "Aguilar 17 (casa)",
+      startLevel: 5, baseStats: { hp: 40, atk: 15, def: 12, spd: 14 },
+      bio: "12 anys! Campió de la consola, rei dels mems i crac de la pilota. El germà gran de la colla d'Aguilar 17!",
       dialogue: {
         beforeSpar: [
-          "MIQUEL JR.: Ei papa! Què fas pel Bar Font d'en Fargues? Que en Víctor torna a liar-la a Maragall?",
-          "Vinga, fes-me un duel i llança una Mikeball si demostres que encara tens nivell!"
+          "MIQUEL JR.: Ei papa! No pensaràs sortir d'Aguilar 17 sense el teu fill gran, oi?",
+          "Vinga, fes-me un duel ràpid aquí a casa i llança'm una Mikeball per completar el trio dels teus fills!"
         ],
         afterSpar: [
           "MIQUEL JR.: Uau, papa! No t'has rovellat gens, eh! Bona jugada!",
-          "Compta amb mi! Anem a buscar la mama a Passeig Maragall i cap a Viladrau a veure els avis!"
+          "Ara ja tens en Guillem, la Vera i a mi! Sortim cap a Barcelona i Viladrau a buscar la mama i tota la família!"
         ],
         afterJoin: "En MIQUEL JR. (12 anys) s'ha unit al teu equip de Mikemon!"
       },
       moves: [
-        { name: "Combo Consola", type: "CAOS", power: 62, accuracy: 92, flavor: "encaixa un combo perfecte de 12 botons!" },
-        { name: "Quina Vergonya", type: "ACUDIT", power: 50, accuracy: 95, statusEffect: "GUILT", statusChance: 45, flavor: "gira els ulls com un preadolescent professional!" },
-        { name: "Mem de 12 Anys", type: "ACUDIT", power: 48, accuracy: 95, statusEffect: "CONF", statusChance: 45, flavor: "deixa anar una expressió que cap adult entén!" },
-        { name: "Xut a l'Escaire", type: "BERENAR", power: 58, accuracy: 94, flavor: "xuta la pilota amb precisió d'estadi!" }
+        { name: "Combo Consola", type: "CAOS", power: 60, accuracy: 92, flavor: "encaixa un combo perfecte de 12 botons!" },
+        { name: "Quina Vergonya", type: "ACUDIT", power: 48, accuracy: 95, statusEffect: "GUILT", statusChance: 45, flavor: "gira els ulls com un preadolescent professional!" },
+        { name: "Mem de 12 Anys", type: "ACUDIT", power: 46, accuracy: 95, statusEffect: "CONF", statusChance: 45, flavor: "deixa anar una expressió que cap adult entén!" },
+        { name: "Xut a l'Escaire", type: "BERENAR", power: 56, accuracy: 94, flavor: "xuta la pilota amb precisió d'estadi!" }
       ]
     }),
     makeMember({
@@ -142,12 +142,12 @@ window.FAMILY_DATA = (function () {
       id: "gloria", name: "Tieta Glòria", title: "Tieta Paterna (viu a dalt)", branch: "Branca Paterna",
       type: "CAFEÏNA", recruitLocation: "Aguilar 17 (dalt)",
       startLevel: 6, baseStats: { hp: 45, atk: 15, def: 15, spd: 13 },
-      bio: "La tieta paterna d'en Miquel! Viu just al pis de dalt d'Aguilar 17 amb l'Adam i en Jon.",
+      bio: "La tieta paterna d'en Miquel! Viu amb l'Adam i en Jon al pis de dalt d'Aguilar 17, la casa històrica de l'Àvia Magda i l'Avi Miquel.",
       dialogue: {
         beforeJoin: [
           "TIETA GLÒRIA: Bon dia, Miquel! Que bona pinta fa la teva barbacoa—i no fumis tant mentre vigiles les brases, eh!",
-          "Des del pis de dalt l'Adam, en Jon i jo hem vist tota la família repartida entre Barcelona i Viladrau!",
-          "Agafa la moto, puja fins a Viladrau a veure la Nené i el teu pare, i captura'ns a tots!"
+          "Des del pis de dalt d'Aguilar 17 —la casa de sempre de l'Àvia Magda i l'Avi Miquel— l'Adam, en Jon i jo hem vist tota la família repartida!",
+          "Agafa la moto, puja fins a Viladrau a veure la Nené, en Pare Miquel i la Lynn, i captura'ns a tots!"
         ],
         afterJoin: "La TIETA GLÒRIA s'ha unit al teu equip de Mikemon!"
       },
@@ -162,10 +162,10 @@ window.FAMILY_DATA = (function () {
       id: "adam", name: "Adam", title: "Marit de la Glòria (dalt)", branch: "Branca Paterna",
       type: "NORMES", recruitLocation: "Aguilar 17 (dalt)",
       startLevel: 6, baseStats: { hp: 44, atk: 16, def: 15, spd: 13 },
-      bio: "El marit de la Tieta Glòria i pare d'en Jon! Viu just sobre casa d'en Miquel a Aguilar 17.",
+      bio: "El marit de la Tieta Glòria i pare d'en Jon! Viuen al pis de dalt d'Aguilar 17, la històrica casa dels avis Magda i Miquel.",
       dialogue: {
         beforeJoin: [
-          "ADAM: Eeei Miquel! Aquí amb la Glòria i en Jon fent guàrdia davant d'Aguilar 17!",
+          "ADAM: Eeei Miquel! Aquí amb la Glòria i en Jon fent guàrdia davant d'Aguilar 17, la casa de tota la vida dels avis!",
           "M'apunto a salvar la Barbacoa Familiar! A veure si m'atrapes amb una Mikeball!"
         ],
         afterJoin: "L'ADAM s'ha unit al teu equip de Mikemon!"
@@ -181,7 +181,7 @@ window.FAMILY_DATA = (function () {
       id: "jon", name: "Jon", title: "Cosí (fill de Glòria i Adam)", branch: "Branca Paterna",
       type: "CAOS", recruitLocation: "Aguilar 17 (dalt)",
       startLevel: 6, baseStats: { hp: 40, atk: 16, def: 12, spd: 16 },
-      bio: "El cosí d'en Miquel, fill de la Tieta Glòria i l'Adam! Sempre a punt a Aguilar 17.",
+      bio: "El cosí d'en Miquel, fill de la Tieta Glòria i l'Adam! Viu a dalt a la històrica casa dels avis d'Aguilar 17.",
       dialogue: {
         beforeJoin: [
           "JON: Ei cosí! Aquí amb la mama Glòria i l'Adam hem vist que l'Inspector Víctor ha precintat el Metro Maragall!",
@@ -200,12 +200,12 @@ window.FAMILY_DATA = (function () {
       id: "nene", name: "Nené", title: "Mare d'en Miquel (Roser)", branch: "Viladrau",
       type: "BERENAR", recruitLocation: "Viladrau (Casa Pares)",
       startLevel: 8, baseStats: { hp: 52, atk: 17, def: 16, spd: 14 },
-      bio: "La Nené (Roser), mare d'en Miquel! Viu a Viladrau entre boscos del Montseny i sempre té la taula parada.",
+      bio: "La Nené (Roser), mare d'en Miquel! Viu amb en Pare Miquel i la gossa Lynn a la casa de Viladrau dels avis Roser i Manel.",
       dialogue: {
         beforeJoin: [
-          "NENÉ: Miquel, fill meu! Quina alegria que hagis pujat en moto fins a Viladrau!",
-          "Ja has menjat bé? Quina cara de fam que fas—i deixa una mica el tabac, eh!",
-          "Vinga, captura la teva mare amb la Mikeball que baixem a ajudar-te a la Barbacoa!"
+          "NENÉ: Miquel, fill meu! Quina alegria que hagis pujat en moto fins a Viladrau, a la casa de sempre dels avis Roser i Manel!",
+          "La Lynn no ha parat de moure la cua en sentir-te! I recordem tant en Plank i en Darwin corrent pel jardí...",
+          "Ja has menjat bé? Deixa una mica el tabac, eh! Captura la teva mare amb la Mikeball que baixem a la Barbacoa!"
         ],
         afterJoin: "La NENÉ (mare d'en Miquel) s'ha unit al teu equip des de Viladrau!"
       },
@@ -220,11 +220,11 @@ window.FAMILY_DATA = (function () {
       id: "pare_miquel", name: "Pare Miquel", title: "Pare d'en Miquel", branch: "Viladrau",
       type: "NORMES", recruitLocation: "Viladrau (Casa Pares)",
       startLevel: 8, baseStats: { hp: 54, atk: 18, def: 17, spd: 13 },
-      bio: "El pare d'en Miquel! Gaudeix de la tranquil·litat de Viladrau amb la Nené i coneix tots els camins del Montseny.",
+      bio: "El pare d'en Miquel! Viu a Viladrau amb la Nené i la gossa Lynn a la casa històrica dels avis materns, entre boscos del Montseny.",
       dialogue: {
         beforeJoin: [
-          "PARE MIQUEL: Home, Miquel! Ja se sentia el soroll de la moto pujant cap a Viladrau!",
-          "Que vols reunir tota la família Pairó a la Mikedex? Gran idea! A veure si captures el teu pare!"
+          "PARE MIQUEL: Home, Miquel! La Lynn ja t'ha sentit pujar en moto abans que arribessis a la casa!",
+          "Aquí a la casa de Viladrau de l'Àvia Roser i l'Avi Manel estem com reis. A veure si captures el teu pare!"
         ],
         afterJoin: "En PARE MIQUEL s'ha unit al teu equip des de Viladrau!"
       },
@@ -236,94 +236,160 @@ window.FAMILY_DATA = (function () {
       ]
     }),
     makeMember({
-      id: "nuria", name: "Núria", title: "Germana d'en Miquel", branch: "Germana Núria",
-      type: "CAFEÏNA", recruitLocation: "Lluïsos de Gràcia",
-      startLevel: 7, bio: "La germana d'en Miquel! Casada amb l'Adrià i mare de l'Aleu (5 anys) i en Quim (2 anys).",
+      id: "lynn", name: "Lynn", title: "Gossa (Nené i Pare Miquel)", branch: "Viladrau",
+      type: "CAOS", recruitLocation: "Viladrau (Casa Pares)",
+      startLevel: 6, baseStats: { hp: 42, atk: 16, def: 13, spd: 17 },
+      bio: "La Lynn! La gossa estimadíssima de la Nené i en Pare Miquel a Viladrau, sempre corrent pel Montseny i vigilant la casa.",
       dialogue: {
         beforeJoin: [
-          "NÚRIA: Ei germà! Aquí als Lluïsos de Gràcia amb l'Adrià mentre l'Aleu i en Quim juguen per Parc Güell!",
-          "Atrapa'm amb una Mikeball i després busca els teus nebots per l'herba alta de Parc Güell!"
+          "LYNN: *Bup! Bup!* La Lynn corre a rebre en Miquel movent la cua com una boja davant la casa de Viladrau!",
+          "Sembla que vol venir amb tu cap a la Barbacoa d'Aguilar 17 (i tastar una botifarra)! Llança-li una Mikeball!"
         ],
-        afterJoin: "La NÚRIA (germana d'en Miquel) s'ha unit a la Mikedex!"
-      }
-    }),
-    makeMember({
-      id: "adria", name: "Adrià", title: "Cunyat (marit de la Núria)", branch: "Germana Núria",
-      type: "ACUDIT", recruitLocation: "Lluïsos de Gràcia",
-      startLevel: 7, bio: "El cunyat d'en Miquel, marit de la Núria, pare de l'Aleu i en Quim — i cervell secret darrere de MIKEMON!",
-      dialogue: {
-        beforeJoin: [
-          "ADRIÀ: Eeei Miquel! Sorpreeesa! Aquest joc l'he fet muntar especialment per a tu amb tota la família!",
-          "Captura el teu cunyat amb una Mikeball i a veure si aconsegueixes els 58 Mikemons!"
-        ],
-        afterJoin: "L'ADRIÀ (cunyat i creador de MIKEMON) s'ha unit al teu equip!"
+        afterJoin: "La LYNN (la gossa de Viladrau) s'ha unit al teu equip amb una llepada!"
       },
       moves: [
-        { name: "Codi Mikemon", type: "ACUDIT", power: 62, accuracy: 95, flavor: "programa un atac especial en directe per a en Miquel!" },
-        { name: "Broma de Cunyat", type: "ACUDIT", power: 52, accuracy: 95, statusEffect: "CONF", statusChance: 50, flavor: "deixa anar un acudit de cunyat de màxim nivell!" },
-        { name: "Doble Criança", type: "CAOS", power: 58, accuracy: 94, flavor: "fa malabars amb l'Aleu i en Quim alhora!" },
-        { name: "Cafè Nocturn", type: "CAFEÏNA", power: 0, accuracy: 100, selfStatus: "CAFF", healPercent: 0.35, flavor: "es pren un cafè i puja l'energia al màxim!" }
+        { name: "Lladruc Feliç", type: "CAOS", power: 54, accuracy: 96, flavor: "borda amb alegria i fa saltar tothom d'emoció!" },
+        { name: "Cua a 1000 RPM", type: "ACUDIT", power: 46, accuracy: 95, statusEffect: "CONF", statusChance: 45, flavor: "mou la cua tan fort que crea un remolí de fulles!" },
+        { name: "Cursa pel Montseny", type: "CAOS", power: 62, accuracy: 92, flavor: "surt disparada pels camins de Viladrau!" },
+        { name: "Llepada Curativa", type: "BERENAR", power: 0, accuracy: 100, healPercent: 0.45, cureStatus: true, flavor: "fa una llepada plena d'amor que ho cura tot!" }
       ]
     }),
-    makeMember({ id: "aleu", name: "Aleu", title: "Nebot (5 anys · Núria i Adrià)", branch: "Germana Núria", type: "CAOS", recruitMethod: "wild", wildZones: ["parc_guell"], recruitLocation: "Parc Güell (herba)", startLevel: 5, bio: "5 anys! Fill de la Núria i l'Adrià, germà gran d'en Quim. Un cicló d'energia a Parc Güell!" }),
-    makeMember({ id: "quim", name: "Quim", title: "Nebot (2 anys · Núria i Adrià)", branch: "Germana Núria", type: "BERENAR", recruitMethod: "wild", wildZones: ["parc_guell"], recruitLocation: "Parc Güell (herba)", startLevel: 4, bio: "2 anys! El petit de la Núria i l'Adrià. Tota la família se'l menja a petons!" }),
     makeMember({
-      id: "erola", name: "Erola", title: "Germana d'en Miquel", branch: "Germana Erola",
-      type: "BERENAR", recruitLocation: "Viladrau",
-      startLevel: 7, bio: "La germana d'en Miquel! Mare valenta d'en Guifré (sempre estrella) i del petit Magí (1 any).",
+      id: "plank", name: "Plank", title: "Gos estimat · Sempre al cor", branch: "Viladrau",
+      type: "BERENAR", recruitMethod: "blessing", peacefulJoin: true, recruitLocation: "Viladrau (Prat dels Gossos)",
+      startLevel: 7, baseStats: { hp: 46, atk: 16, def: 15, spd: 16 },
+      bio: "En Plank! Un dels gossos inoblidables de la Nené i en Pare Miquel, sempre present als passejos i records de Viladrau.",
       dialogue: {
         beforeJoin: [
-          "EROLA: Miquel! Quina il·lusió trobar-te per Viladrau amb en Magí!",
-          "Puja també un momentet al Mirador de les Estrelles aquí al costat, on brilla en Guifré. Vinga, captura'm!"
+          "Entre les flors del prat de Viladrau brilla un record tendre i fidel...",
+          "És en PLANK, l'estimat gos de la Nené i en Pare Miquel, corrent lliure per sempre pel Montseny!",
+          "Sense cap combat, en Plank mou la cua amb estima i s'il·lumina per sempre a la Mikedex!"
         ],
-        afterJoin: "L'EROLA (germana d'en Miquel) s'ha unit a la Mikedex!"
+        afterJoin: "★ En PLANK brilla per sempre a la teva Mikedex familiar!"
+      },
+      moves: [
+        { name: "Salt d'Alegria", type: "CAOS", power: 58, accuracy: 100, flavor: "salta feliç entre els pins del Montseny!" },
+        { name: "Companyia Fidel", type: "BERENAR", power: 0, accuracy: 100, healPercent: 0.55, cureStatus: true, flavor: "omple l'equip d'escalf i fidelitat!" },
+        { name: "Bup del Record", type: "ACUDIT", power: 54, accuracy: 100, flavor: "fa un lladruc dolç que arrenca un somriure!" },
+        { name: "Brisa del Prat", type: "CAFEÏNA", power: 0, accuracy: 100, selfStatus: "CAFF", healPercent: 0.3, flavor: "dóna ales a tot l'equip!" }
+      ]
+    }),
+    makeMember({
+      id: "darwin", name: "Darwin", title: "Gos estimat · Sempre al cor", branch: "Viladrau",
+      type: "NORMES", recruitMethod: "blessing", peacefulJoin: true, recruitLocation: "Viladrau (Prat dels Gossos)",
+      startLevel: 7, baseStats: { hp: 46, atk: 16, def: 16, spd: 15 },
+      bio: "En Darwin! Un altre gos inoblidable de la Nené i en Pare Miquel, recordat amb tot l'amor de la família a Viladrau.",
+      dialogue: {
+        beforeJoin: [
+          "Al costat d'en Plank, al prat tranquil de Viladrau, hi resplendeix una altra petjada inoblidable...",
+          "És en DARWIN, l'estimat gos de la Nené i en Pare Miquel, sempre al cor de tota la família!",
+          "Amb un somriure ple de tendresa, en Darwin s'uneix pacíficament a la teva Mikedex!"
+        ],
+        afterJoin: "★ En DARWIN brilla per sempre a la teva Mikedex familiar!"
+      },
+      moves: [
+        { name: "Mirada Noble", type: "NORMES", power: 58, accuracy: 100, flavor: "protegeix tota la família amb noblesa!" },
+        { name: "Calor de Casa", type: "BERENAR", power: 0, accuracy: 100, healPercent: 0.55, cureStatus: true, flavor: "recorda les tardes a la vora del foc a Viladrau!" },
+        { name: "Petjada Eterna", type: "ACUDIT", power: 54, accuracy: 100, flavor: "deixa una empremta d'estima inesborrable!" },
+        { name: "Ànima del Bosc", type: "CAFEÏNA", power: 0, accuracy: 100, selfStatus: "CAFF", healPercent: 0.3, flavor: "encomana serenor i força a l'equip!" }
+      ]
+    }),
+    makeMember({
+      id: "nuria", name: "Núria", title: "Germana · Viu a Londres", branch: "Germana Núria",
+      type: "CAFEÏNA", recruitLocation: "Lluïsos (de Londres!)",
+      startLevel: 7, bio: "La germana d'en Miquel! Viu a Londres amb l'Adrià, l'Aleu (5 anys) i en Quim (2 anys), i han volat per la Barbacoa!",
+      dialogue: {
+        beforeJoin: [
+          "NÚRIA: Ei germà! Acabem d'aterrar de Londres amb l'Adrià, l'Aleu i en Quim per no perdre'ns la teva Barbacoa!",
+          "Ens hem trobat als Lluïsos de Gràcia mentre l'Aleu i en Quim juguen per Parc Güell!",
+          "Atrapa'm amb una Mikeball i després busca els teus nebots londinencs per l'herba alta de Parc Güell!"
+        ],
+        afterJoin: "La NÚRIA (germana d'en Miquel, vinguda de Londres) s'ha unit a la Mikedex!"
       }
     }),
     makeMember({
-      id: "magi", name: "Magí", title: "Nebot (1 any · fill de l'Erola)", branch: "Germana Erola",
-      type: "BERENAR", recruitLocation: "Viladrau",
-      startLevel: 4, bio: "1 anyet! El fill petit de l'Erola, un solet de rialles que enamora tot Viladrau!",
+      id: "adria", name: "Adrià", title: "Cunyat · Viu a Londres", branch: "Germana Núria",
+      type: "ACUDIT", recruitLocation: "Lluïsos (de Londres!)",
+      startLevel: 7, bio: "El cunyat d'en Miquel! Viu a Londres amb la Núria, l'Aleu i en Quim — i és el cervell secret darrere de MIKEMON!",
       dialogue: {
-        beforeJoin: ["MAGÍ: *Gaga! Riu feliç i allarga les manetes cap al seu tiet Miquel!*", "A veure si el captures suavet amb una Mikeball!"],
-        afterJoin: "En MAGÍ (1 any) s'ha unit al teu equip amb una riallada!"
+        beforeJoin: [
+          "ADRIÀ: Eeei Miquel! Sorpreeesa des de Londres! Aquest joc l'he fet muntar especialment per a tu amb tota la família!",
+          "Hem agafat el vol de Londres cap a Barcelona només per veure't capturar tots els Mikemons!"
+        ],
+        afterJoin: "L'ADRIÀ (cunyat de Londres i creador de MIKEMON) s'ha unit al teu equip!"
+      },
+      moves: [
+        { name: "Codi Mikemon", type: "ACUDIT", power: 62, accuracy: 95, flavor: "programa un atac especial des de Londres per a en Miquel!" },
+        { name: "Broma de Cunyat", type: "ACUDIT", power: 52, accuracy: 95, statusEffect: "CONF", statusChance: 50, flavor: "deixa anar un acudit de cunyat de màxim nivell!" },
+        { name: "Doble Criança", type: "CAOS", power: 58, accuracy: 94, flavor: "fa malabars amb l'Aleu i en Quim alhora!" },
+        { name: "Te de Londres", type: "CAFEÏNA", power: 0, accuracy: 100, selfStatus: "CAFF", healPercent: 0.35, flavor: "es pren un te ben carregat i puja l'energia al màxim!" }
+      ]
+    }),
+    makeMember({ id: "aleu", name: "Aleu", title: "Nebot (5 anys · Londres)", branch: "Germana Núria", type: "CAOS", recruitMethod: "wild", wildZones: ["parc_guell"], recruitLocation: "Parc Güell (de Londres)", startLevel: 5, bio: "5 anys! Viu a Londres amb la Núria, l'Adrià i en Quim. Quan baixa a Barcelona és un cicló d'energia a Parc Güell!" }),
+    makeMember({ id: "quim", name: "Quim", title: "Nebot (2 anys · Londres)", branch: "Germana Núria", type: "BERENAR", recruitMethod: "wild", wildZones: ["parc_guell"], recruitLocation: "Parc Güell (de Londres)", startLevel: 4, bio: "2 anys! El petit londinenc de la Núria i l'Adrià. Tota la família de Barcelona se'l menja a petons!" }),
+    makeMember({
+      id: "erola", name: "Erola", title: "Germana · Viu a Nova York", branch: "Germana Erola",
+      type: "BERENAR", recruitLocation: "Viladrau (de Nova York!)",
+      startLevel: 7, bio: "La germana d'en Miquel! Supermare soltera i valenta que viu a Nova York amb en Magí (1 any), amb en Guifré sempre al cor.",
+      dialogue: {
+        beforeJoin: [
+          "EROLA: Miquel! Acabem de creuar l'Atlàntic des de Nova York amb en Magí per pujar a Viladrau i venir a la Barbacoa!",
+          "Acosta't també un momentet a l'Ermita de l'Erola aquí al costat, on brilla en Guifré. Vinga, captura'm!"
+        ],
+        afterJoin: "L'EROLA (germana d'en Miquel, vinguda de Nova York) s'ha unit a la Mikedex!"
+      }
+    }),
+    makeMember({
+      id: "magi", name: "Magí", title: "Nebot (1 any · Nova York)", branch: "Germana Erola",
+      type: "BERENAR", recruitLocation: "Viladrau (de Nova York!)",
+      startLevel: 4, bio: "1 anyet! El fill petit de l'Erola, un solet de Nova York ple de rialles que enamora tot Viladrau!",
+      dialogue: {
+        beforeJoin: ["MAGÍ: *Gaga! Acabat d'arribar de Nova York, riu feliç i allarga les manetes cap al seu tiet Miquel!*", "A veure si el captures suavet amb una Mikeball!"],
+        afterJoin: "En MAGÍ (1 any, des de Nova York) s'ha unit al teu equip amb una riallada!"
       }
     }),
     makeMember({
       id: "guifre", name: "Guifré", title: "Estrella 2023 (fill de l'Erola)", branch: "Germana Erola",
-      type: "BERENAR", recruitMethod: "blessing", peacefulJoin: true, recruitLocation: "Viladrau (Mirador Estrelles)",
+      type: "BERENAR", recruitMethod: "blessing", peacefulJoin: true, recruitLocation: "Ermita de l'Erola (Viladrau)",
       startLevel: 8, baseStats: { hp: 50, atk: 16, def: 16, spd: 18 },
-      bio: "Fill de l'Erola (2023). L'estrella més bonica i lluminosa de la família, sempre al nostre cor.",
+      bio: "Fill de l'Erola (2023). L'estrella més bonica i lluminosa de la família, sempre present a l'Ermita de l'Erola de Viladrau.",
       dialogue: {
         beforeJoin: [
-          "Una llum daurada i serena brilla sobre el Mirador de les Estrelles de Viladrau...",
+          "Una llum daurada i serena brilla sobre l'Ermita de l'Erola, a tocar de Viladrau...",
           "És en GUIFRÉ, l'estrella de l'Erola i germà gran d'en Magí (2023).",
           "Sense necessitat de cap combat, la seva llum abraça en Miquel i s'il·lumina per sempre a la Mikedex!"
         ],
-        afterJoin: "★ GUIFRÉ brilla per sempre a la teva Mikedex com a Estrella Guardiana de la família!"
+        afterJoin: "★ GUIFRÉ brilla per sempre a la teva Mikedex des de l'Ermita de l'Erola!"
       },
       moves: [
-        { name: "Llum d'Estrella", type: "BERENAR", power: 60, accuracy: 100, flavor: "il·lumina el cel de Viladrau amb una claror càlida!" },
+        { name: "Llum de l'Ermita", type: "BERENAR", power: 60, accuracy: 100, flavor: "il·lumina l'Ermita de l'Erola i el Montseny amb una claror càlida!" },
         { name: "Abraçada Eterna", type: "BERENAR", power: 0, accuracy: 100, healPercent: 0.6, cureStatus: true, flavor: "omple de pau i força el cor de tot l'equip!" },
         { name: "Brisa del Montseny", type: "ACUDIT", power: 54, accuracy: 100, flavor: "porta una brisa suau plena d'amor familiar!" },
         { name: "Cor de Família", type: "CAFEÏNA", power: 0, accuracy: 100, selfStatus: "CAFF", healPercent: 0.35, flavor: "dóna ales i coratge a tota la família!" }
       ]
     }),
     makeMember({
-      id: "avia_magda", name: "Àvia Magda", title: "Àvia Paterna", branch: "Branca Paterna",
-      type: "BERENAR", recruitLocation: "Viladrau", startLevel: 8,
-      bio: "L'àvia paterna d'en Miquel! Mare d'en Miquel pare, la Magda, l'Eli i la Glòria.",
+      id: "avia_magda", name: "Àvia Magda", title: "Àvia Paterna · Aguilar 17", branch: "Branca Paterna",
+      type: "BERENAR", recruitLocation: "Aguilar 17 (casa històrica)", startLevel: 8,
+      bio: "L'àvia paterna d'en Miquel! La casa d'Aguilar 17 (on ara viuen a dalt la Glòria, l'Adam i en Jon) va ser casa seva tota la vida.",
       dialogue: {
-        beforeJoin: ["ÀVIA MAGDA: Miquel, nét meu! Que maco veure tota la nostra gran família reunida!", "Tots quatre fills i tots els néts units! Vinga, guarda l'àvia Magda a la Mikedex!"],
-        afterJoin: "L'ÀVIA MAGDA s'ha unit a la teva Mikedex!"
+        beforeJoin: [
+          "ÀVIA MAGDA: Miquel, nét meu! Que maco veure Aguilar 17 tan ple de vida, amb vosaltres a baix i la Glòria, l'Adam i en Jon a dalt!",
+          "Tots quatre fills i tots els néts units a la casa de tota la vida! Vinga, guarda l'àvia Magda a la Mikedex!"
+        ],
+        afterJoin: "L'ÀVIA MAGDA s'ha unit a la teva Mikedex des d'Aguilar 17!"
       }
     }),
     makeMember({
-      id: "avi_miquel", name: "Avi Miquel", title: "Avi Patern", branch: "Branca Paterna",
-      type: "NORMES", recruitLocation: "Viladrau", startLevel: 8,
-      bio: "L'avi patern d'en Miquel! L'origen de la saga dels Miquels i pilar de la família.",
+      id: "avi_miquel", name: "Avi Miquel", title: "Avi Patern · Aguilar 17", branch: "Branca Paterna",
+      type: "NORMES", recruitLocation: "Aguilar 17 (casa històrica)", startLevel: 8,
+      bio: "L'avi patern d'en Miquel! Va viure amb l'Àvia Magda a la casa d'Aguilar 17 i va iniciar la saga dels Miquels.",
       dialogue: {
-        beforeJoin: ["AVI MIQUEL: Home, Miquel! Tres generacions de Miquels defensant l'honor de la família!", "Llança la Mikeball i endavant amb aquesta aventura!"],
-        afterJoin: "L'AVI MIQUEL s'ha unit a la teva Mikedex!"
+        beforeJoin: [
+          "AVI MIQUEL: Home, Miquel! Tres generacions de Miquels cuidant aquesta casa històrica d'Aguilar 17!",
+          "Llança la Mikeball i endavant amb aquesta aventura familiar!"
+        ],
+        afterJoin: "L'AVI MIQUEL s'ha unit a la teva Mikedex des d'Aguilar 17!"
       }
     }),
     makeMember({ id: "eli", name: "Tieta Eli", title: "Tieta Paterna", branch: "Branca Paterna", type: "CAFEÏNA", recruitLocation: "L'Eixample", startLevel: 7, bio: "Tieta paterna d'en Miquel! Mare d'en Max i la Georgina, sempre forta i propera." }),
@@ -348,51 +414,153 @@ window.FAMILY_DATA = (function () {
     makeMember({ id: "rafa", name: "Rafa", title: "Marit de la Tieta Magda", branch: "Branca Paterna", type: "ACUDIT", recruitLocation: "L'Eixample", startLevel: 7, bio: "El marit de la Tieta Magda i pare d'en Jordi! Sempre a punt per una bona conversa." }),
     makeMember({ id: "jordi", name: "Jordi", title: "Cosí (fill de Magda i Rafa)", branch: "Branca Paterna", type: "CAOS", recruitLocation: "Platja Barceloneta", startLevel: 7, bio: "Cosí d'en Miquel, fill de la Tieta Magda i en Rafa! Gaudeix de la Barceloneta amb l'Ester." }),
     makeMember({ id: "ester", name: "Ester", title: "Nòvia d'en Jordi", branch: "Branca Paterna", type: "BERENAR", recruitLocation: "Platja Barceloneta", startLevel: 6, bio: "La nòvia d'en Jordi! Encantada de formar part de la colla Mikemon a la Barceloneta." }),
-    makeMember({ id: "avia_roser", name: "Àvia Roser", title: "Àvia Materna", branch: "Branca Materna", type: "BERENAR", recruitLocation: "Viladrau", startLevel: 8, bio: "L'àvia materna d'en Miquel! Mare de la Terry, la Isa, la Carmen i la Nené (Roser)." }),
-    makeMember({ id: "avi_manel", name: "Avi Manel", title: "Avi Matern", branch: "Branca Materna", type: "NORMES", recruitLocation: "Viladrau", startLevel: 8, bio: "L'avi matern d'en Miquel! Casat amb l'Àvia Roser, sempre present a la memòria de la família." }),
     makeMember({
-      id: "terry", name: "Tieta Terry", title: "Tieta Materna · Cor d'Or", branch: "Branca Terry",
-      type: "BERENAR", recruitLocation: "Montjuïc", startLevel: 7,
-      bio: "La Tieta Terry, amb el cor més dolç i sempre cuidada amb molt d'amor per en Pablo i els seus fills.",
+      id: "avia_roser", name: "Àvia Roser", title: "Àvia Materna · Viladrau", branch: "Branca Materna",
+      type: "BERENAR", recruitLocation: "Viladrau (Casa històrica)", startLevel: 8,
+      bio: "L'àvia materna d'en Miquel! Va viure a la mateixa casa de Viladrau on ara viuen la Nené i en Pare Miquel.",
       dialogue: {
-        beforeJoin: ["TIETA TERRY: Oh, quina cara tan bonica i coneguda! Que bé que hagis vingut a saludar-me amb en Pablo!", "Sempre que veig la família se m'omple el cor d'alegria! Guarda'm amb estima a la Mikedex!"],
+        beforeJoin: [
+          "ÀVIA ROSER: Miquel, estimat! Quina alegria que la nostra casa de Viladrau continuï plena de vida amb la Nené, en Miquel i tots els néts!",
+          "Guarda l'Àvia Roser a la Mikedex i gaudiu d'aquest gran dinar familiar!"
+        ],
+        afterJoin: "L'ÀVIA ROSER s'ha unit a la teva Mikedex des de la casa de Viladrau!"
+      }
+    }),
+    makeMember({
+      id: "avi_manel", name: "Avi Manel", title: "Avi Matern · Viladrau", branch: "Branca Materna",
+      type: "NORMES", recruitLocation: "Viladrau (Casa històrica)", startLevel: 8,
+      bio: "L'avi matern d'en Miquel! Va viure amb l'Àvia Roser a la mateixa casa de Viladrau on ara viuen la Nené i en Pare Miquel.",
+      dialogue: {
+        beforeJoin: [
+          "AVI MANEL: Benvingut a Viladrau, Miquel! Que bonic veure que la casa on vam viure amb l'Àvia Roser segueix sent el refugi de tota la família!",
+          "Llança la Mikeball i cap a salvar la Barbacoa!"
+        ],
+        afterJoin: "L'AVI MANEL s'ha unit a la teva Mikedex des de la casa de Viladrau!"
+      }
+    }),
+    makeMember({
+      id: "terry", name: "Tieta Terry", title: "Tieta Materna · C/ Dominics", branch: "Branca Terry",
+      type: "BERENAR", recruitLocation: "Carrer dels Dominics", startLevel: 7,
+      bio: "La Tieta Terry, amb el cor més dolç! Viu a Carrer dels Dominics cuidada amb molt d'amor per en Pablo i la família.",
+      dialogue: {
+        beforeJoin: ["TIETA TERRY: Oh, quina cara tan bonica i coneguda! Que bé que hagis vingut a saludar-me a Carrer dels Dominics amb en Pablo!", "Sempre que veig la família se m'omple el cor d'alegria! Guarda'm amb estima a la Mikedex!"],
         afterJoin: "La TIETA TERRY s'ha unit amb un somriure etern a la teva Mikedex!"
       },
       moves: [
         { name: "Somriure Etern", type: "BERENAR", power: 54, accuracy: 100, flavor: "regala un somriure dolç que emociona tothom!" },
         { name: "Abraçada d'en Pablo", type: "BERENAR", power: 0, accuracy: 100, healPercent: 0.5, cureStatus: true, flavor: "rep tot l'escalf de la família i recupera forces!" },
         { name: "Música del Cor", type: "ACUDIT", power: 52, accuracy: 96, flavor: "taral·leja una cançó antiga que porta records preciosos!" },
-        { name: "Llum Serena", type: "CAFEÏNA", power: 56, accuracy: 95, flavor: "irradia tendresa per tot Montjuïc!" }
+        { name: "Llum Serena", type: "CAFEÏNA", power: 56, accuracy: 95, flavor: "irradia tendresa per tot Carrer dels Dominics!" }
       ]
     }),
-    makeMember({ id: "pablo", name: "Pablo", title: "Marit de la Tieta Terry", branch: "Branca Terry", type: "NORMES", recruitLocation: "Montjuïc", startLevel: 7, bio: "El marit inseparable de la Tieta Terry i pare de la Paula, en Pere i en Martí. Un exemple d'amor." }),
-    makeMember({ id: "paula", name: "Paula", title: "Cosina (filla de Terry i Pablo)", branch: "Branca Terry", type: "CAFEÏNA", recruitLocation: "Parc Güell", startLevel: 7, bio: "Cosina d'en Miquel! Casada amb en Luis i mare d'en Bernat, en Pau i la Vega." }),
-    makeMember({ id: "luis", name: "Luis", title: "Marit de la Paula", branch: "Branca Terry", type: "ACUDIT", recruitLocation: "Parc Güell", startLevel: 7, bio: "El marit de la Paula i pare d'en Bernat, en Pau i la Vega! Sempre a punt amb els nens a Parc Güell." }),
-    makeMember({ id: "bernat", name: "Bernat", title: "Fill de Paula i Luis", branch: "Branca Terry", type: "CAOS", recruitMethod: "wild", wildZones: ["parc_guell"], recruitLocation: "Parc Güell (herba)", startLevel: 5, bio: "Fill de la Paula i en Luis! Jugant a fet i amagar per l'herba alta de Parc Güell." }),
-    makeMember({ id: "pau", name: "Pau", title: "Fill de Paula i Luis", branch: "Branca Terry", type: "BERENAR", recruitMethod: "wild", wildZones: ["parc_guell"], recruitLocation: "Parc Güell (herba)", startLevel: 5, bio: "Fill de la Paula i en Luis! Ràpid com un llamp corrent amb en Bernat i la Vega." }),
-    makeMember({ id: "vega", name: "Vega", title: "Filla de Paula i Luis", branch: "Branca Terry", type: "ACUDIT", recruitMethod: "wild", wildZones: ["parc_guell"], recruitLocation: "Parc Güell (herba)", startLevel: 5, bio: "Filla de la Paula i en Luis! Plena de gràcia i alegria pels camins de Parc Güell." }),
-    makeMember({ id: "pere", name: "Pere", title: "Cosí (fill de Terry i Pablo)", branch: "Branca Terry", type: "NORMES", recruitMethod: "wild", wildZones: ["montjuic"], recruitLocation: "Montjuïc (herba)", startLevel: 7, bio: "Cosí d'en Miquel, fill de la Terry i en Pablo, casat amb la Isabel i pare de la Teresa!" }),
-    makeMember({ id: "isabel", name: "Isabel", title: "Dona d'en Pere", branch: "Branca Terry", type: "CAFEÏNA", recruitMethod: "wild", wildZones: ["montjuic"], recruitLocation: "Montjuïc (herba)", startLevel: 6, bio: "La dona d'en Pere i mare de la Teresa! Passejant pels jardins de Montjuïc." }),
-    makeMember({ id: "teresa", name: "Teresa", title: "Filla de Pere i Isabel", branch: "Branca Terry", type: "BERENAR", recruitMethod: "wild", wildZones: ["montjuic"], recruitLocation: "Montjuïc (herba)", startLevel: 5, bio: "La filla d'en Pere i la Isabel! Sempre animada explorant Montjuïc." }),
+    makeMember({
+      id: "pablo", name: "Pablo", title: "Marit de la Terry · C/ Dominics", branch: "Branca Terry",
+      type: "NORMES", recruitLocation: "Carrer dels Dominics", startLevel: 7,
+      bio: "El marit inseparable de la Tieta Terry a Carrer dels Dominics, pare de la Paula, en Pere i en Martí. Un exemple d'amor.",
+      dialogue: {
+        beforeJoin: ["PABLO: Ei Miquel! Benvingut a Carrer dels Dominics! Aquí amb la Terry, en Pere, la Mar i tota la família del carrer!", "Llança la Mikeball i ens apuntem a la teva Barbacoa d'Aguilar 17!"],
+        afterJoin: "En PABLO s'ha unit a la teva Mikedex des de Carrer dels Dominics!"
+      }
+    }),
+    makeMember({
+      id: "paula", name: "Paula", title: "Cosina · Viu a Luxemburg", branch: "Branca Terry",
+      type: "CAFEÏNA", recruitLocation: "Parc Güell (de Luxemburg!)", startLevel: 7,
+      bio: "Cosina d'en Miquel (filla de Terry i Pablo)! Viu a Luxemburg amb en Luis i els seus fills Bernat, Pau i Vega.",
+      dialogue: {
+        beforeJoin: ["PAULA: Miquel! Hem baixat expressament des de Luxemburg amb en Luis, en Bernat, en Pau i la Vega per la Barbacoa!", "Captura'm amb una Mikeball i busca els nens jugant per l'herba de Parc Güell!"],
+        afterJoin: "La PAULA (vinguda de Luxemburg) s'ha unit a la teva Mikedex!"
+      }
+    }),
+    makeMember({
+      id: "luis", name: "Luis", title: "Marit de la Paula · Luxemburg", branch: "Branca Terry",
+      type: "ACUDIT", recruitLocation: "Parc Güell (de Luxemburg!)", startLevel: 7,
+      bio: "El marit de la Paula! Viuen a Luxemburg i han vingut amb en Bernat, en Pau i la Vega a gaudir de Barcelona.",
+      dialogue: {
+        beforeJoin: ["LUIS: Eeei Miquel! Des de Luxemburg directe a Parc Güell i a la teva Barbacoa d'Aguilar 17!", "Vinga, prova d'atrapar-me amb una Mikeball!"],
+        afterJoin: "En LUIS (vingut de Luxemburg) s'ha unit a la teva Mikedex!"
+      }
+    }),
+    makeMember({ id: "bernat", name: "Bernat", title: "Fill de Paula i Luis · Luxemburg", branch: "Branca Terry", type: "CAOS", recruitMethod: "wild", wildZones: ["parc_guell"], recruitLocation: "Parc Güell (de Luxemburg)", startLevel: 5, bio: "Fill de la Paula i en Luis! Viu a Luxemburg i ha vingut a jugar a fet i amagar per l'herba alta de Parc Güell." }),
+    makeMember({ id: "pau", name: "Pau", title: "Fill de Paula i Luis · Luxemburg", branch: "Branca Terry", type: "BERENAR", recruitMethod: "wild", wildZones: ["parc_guell"], recruitLocation: "Parc Güell (de Luxemburg)", startLevel: 5, bio: "Fill de la Paula i en Luis! Viu a Luxemburg i corre com un llamp amb en Bernat i la Vega a Parc Güell." }),
+    makeMember({ id: "vega", name: "Vega", title: "Filla de Paula i Luis · Luxemburg", branch: "Branca Terry", type: "ACUDIT", recruitMethod: "wild", wildZones: ["parc_guell"], recruitLocation: "Parc Güell (de Luxemburg)", startLevel: 5, bio: "Filla de la Paula i en Luis! Viu a Luxemburg i omple de gràcia i alegria els camins de Parc Güell." }),
+    makeMember({ id: "pere", name: "Pere", title: "Cosí · Carrer dels Dominics", branch: "Branca Terry", type: "NORMES", recruitMethod: "wild", wildZones: ["dominics"], recruitLocation: "C/ Dominics (jardí)", startLevel: 7, bio: "Cosí d'en Miquel (fill de Terry i Pablo)! Viu a Carrer dels Dominics amb la Isabel i la Teresa." }),
+    makeMember({ id: "isabel", name: "Isabel", title: "Dona d'en Pere · C/ Dominics", branch: "Branca Terry", type: "CAFEÏNA", recruitMethod: "wild", wildZones: ["dominics"], recruitLocation: "C/ Dominics (jardí)", startLevel: 6, bio: "La dona d'en Pere i mare de la Teresa! Viuen a Carrer dels Dominics ben a prop de la Terry i en Pablo." }),
+    makeMember({ id: "teresa", name: "Teresa", title: "Filla de Pere i Isabel · Dominics", branch: "Branca Terry", type: "BERENAR", recruitMethod: "wild", wildZones: ["dominics"], recruitLocation: "C/ Dominics (jardí)", startLevel: 5, bio: "La filla d'en Pere i la Isabel! Sempre animada jugant per Carrer dels Dominics." }),
     makeMember({ id: "marti", name: "Martí", title: "Cosí (fill de Terry i Pablo)", branch: "Branca Terry", type: "ACUDIT", recruitMethod: "wild", wildZones: ["guinardo"], recruitLocation: "Parc Guinardó (herba)", startLevel: 7, bio: "Cosí d'en Miquel, fill de la Terry i en Pablo, casat amb la Blanca i pare d'en Lluís!" }),
     makeMember({ id: "blanca", name: "Blanca", title: "Dona d'en Martí", branch: "Branca Terry", type: "CAFEÏNA", recruitMethod: "wild", wildZones: ["guinardo"], recruitLocation: "Parc Guinardó (herba)", startLevel: 6, bio: "La dona d'en Martí i mare d'en Lluís! De passeig pel Parc del Guinardó." }),
     makeMember({ id: "lluis", name: "Lluís", title: "Fill de Martí i Blanca", branch: "Branca Terry", type: "CAOS", recruitMethod: "wild", wildZones: ["guinardo"], recruitLocation: "Parc Guinardó (herba)", startLevel: 5, bio: "El fill d'en Martí i la Blanca! Molta energia pels camins del Guinardó." }),
     makeMember({ id: "carmen", name: "Tieta Carmen", title: "Tieta Materna · Molt Rara", branch: "Branca Carmen", type: "RONDINA", recruitMethod: "wild", wildZones: ["montjuic"], recruitLocation: "Montjuïc (Rar!)", startLevel: 7, bio: "Tieta materna molt esmunyedissa que fa temps que va per lliure. Un Mikemon rar de trobar a Montjuïc!" }),
-    makeMember({ id: "mar", name: "Mar", title: "Cosina (filla de la Carmen)", branch: "Branca Carmen", type: "CAFEÏNA", recruitLocation: "Platja Barceloneta", startLevel: 7, bio: "Cosina d'en Miquel, casada amb en Javin i mare de l'Iu i en Jan! Com el seu nom, adora la platja!" }),
-    makeMember({ id: "javin", name: "Javin", title: "Marit de la Mar", branch: "Branca Carmen", type: "ACUDIT", recruitLocation: "Platja Barceloneta", startLevel: 7, bio: "El marit de la Mar i pare de l'Iu i en Jan! Sempre amb bon humor vora el Mediterrani." }),
-    makeMember({ id: "iu", name: "Iu", title: "Fill de Mar i Javin", branch: "Branca Carmen", type: "CAOS", recruitMethod: "wild", wildZones: ["montjuic"], recruitLocation: "Montjuïc (herba)", startLevel: 6, bio: "Fill de la Mar i en Javin, germà d'en Jan i parella de la Paty!" }),
-    makeMember({ id: "paty", name: "Paty", title: "Nòvia de l'Iu", branch: "Branca Carmen", type: "BERENAR", recruitMethod: "wild", wildZones: ["montjuic"], recruitLocation: "Montjuïc (herba)", startLevel: 6, bio: "La nòvia de l'Iu! Sempre a punt per apuntar-se a la barbacoa familiar." }),
-    makeMember({ id: "jan", name: "Jan", title: "Fill de Mar i Javin", branch: "Branca Carmen", type: "CAOS", recruitMethod: "wild", wildZones: ["montjuic"], recruitLocation: "Montjuïc (herba)", startLevel: 5, bio: "Fill de la Mar i en Javin i germà petit de l'Iu! Pura vitalitat." }),
+    makeMember({
+      id: "mar", name: "Mar", title: "Cosina · Carrer dels Dominics", branch: "Branca Carmen",
+      type: "CAFEÏNA", recruitLocation: "Carrer dels Dominics", startLevel: 7,
+      bio: "Cosina d'en Miquel! Viu a Carrer dels Dominics amb en Javin, l'Iu (i la Paty) i en Jan.",
+      dialogue: {
+        beforeJoin: ["MAR: Ei Miquel! Que bé veure't per Carrer dels Dominics! En Javin, l'Iu, la Paty, en Jan i jo ens apuntem a la Barbacoa!", "Atrapa'm amb una Mikeball i busca els nois al jardí de Carrer dels Dominics!"],
+        afterJoin: "La MAR s'ha unit a la teva Mikedex des de Carrer dels Dominics!"
+      }
+    }),
+    makeMember({
+      id: "javin", name: "Javin", title: "Marit de la Mar · C/ Dominics", branch: "Branca Carmen",
+      type: "ACUDIT", recruitLocation: "Carrer dels Dominics", startLevel: 7,
+      bio: "El marit de la Mar i pare de l'Iu i en Jan! Viuen a Carrer dels Dominics sempre amb bon humor.",
+      dialogue: {
+        beforeJoin: ["JAVIN: Eeei Miquel! Aquí a Carrer dels Dominics a punt per pujar cap a Aguilar 17 a menjar botifarres!", "Vinga, llança una Mikeball!"],
+        afterJoin: "En JAVIN s'ha unit a la teva Mikedex des de Carrer dels Dominics!"
+      }
+    }),
+    makeMember({ id: "iu", name: "Iu", title: "Fill de Mar i Javin · Dominics", branch: "Branca Carmen", type: "CAOS", recruitMethod: "wild", wildZones: ["dominics"], recruitLocation: "C/ Dominics (jardí)", startLevel: 6, bio: "Fill de la Mar i en Javin a Carrer dels Dominics, germà d'en Jan i parella de la Paty!" }),
+    makeMember({ id: "paty", name: "Paty", title: "Nòvia de l'Iu · C/ Dominics", branch: "Branca Carmen", type: "BERENAR", recruitMethod: "wild", wildZones: ["dominics"], recruitLocation: "C/ Dominics (jardí)", startLevel: 6, bio: "La nòvia de l'Iu a Carrer dels Dominics! Sempre a punt per apuntar-se a la barbacoa familiar." }),
+    makeMember({ id: "jan", name: "Jan", title: "Fill de Mar i Javin · Dominics", branch: "Branca Carmen", type: "CAOS", recruitMethod: "wild", wildZones: ["dominics"], recruitLocation: "C/ Dominics (jardí)", startLevel: 5, bio: "Fill de la Mar i en Javin a Carrer dels Dominics i germà petit de l'Iu! Pura vitalitat." }),
     makeMember({ id: "manolo", name: "Manolo", title: "Cosí · Llegendari Rebel", branch: "Branca Carmen", type: "RONDINA", recruitMethod: "wild", wildZones: ["montjuic"], recruitLocation: "Montjuïc (Llegendari!)", startLevel: 8, baseStats: { hp: 52, atk: 18, def: 15, spd: 16 }, bio: "Fill de la Carmen. El Mikemon més rebel i misteriós de la família — ha viscut mil històries dures i és tot un repte capturar-lo!" }),
-    makeMember({ id: "isa", name: "Tieta Isa", title: "Tieta Materna", branch: "Branca Isa", type: "CAFEÏNA", recruitLocation: "Sagrada Família", startLevel: 7, bio: "Tieta materna d'en Miquel, casada amb en Coro i mare de la Roser i la Júlia!" }),
-    makeMember({ id: "coro", name: "Coro", title: "Marit de la Tieta Isa", branch: "Branca Isa", type: "ACUDIT", recruitLocation: "Sagrada Família", startLevel: 7, bio: "El marit de la Tieta Isa i pare de la Roser i la Júlia! Sempre a punt davant la Sagrada Família." }),
-    makeMember({ id: "roser_cosina", name: "Roser", title: "Cosina (filla d'Isa i Coro)", branch: "Branca Isa", type: "NORMES", recruitLocation: "Parc del Guinardó", startLevel: 7, bio: "Cosina d'en Miquel! Supermare de l'Ona i la Maia, imparable portant-ho tot endavant!" }),
-    makeMember({ id: "ona", name: "Ona", title: "Filla de la cosina Roser", branch: "Branca Isa", type: "BERENAR", recruitMethod: "wild", wildZones: ["guinardo"], recruitLocation: "Parc Guinardó (herba)", startLevel: 5, bio: "Filla de la cosina Roser i germana de la Maia! Saltejant pel Parc del Guinardó." }),
-    makeMember({ id: "maia", name: "Maia", title: "Filla de la cosina Roser", branch: "Branca Isa", type: "CAOS", recruitMethod: "wild", wildZones: ["guinardo"], recruitLocation: "Parc Guinardó (herba)", startLevel: 5, bio: "Filla de la cosina Roser i germana de l'Ona! Plena de ganes d'aventura." }),
-    makeMember({ id: "julia", name: "Júlia", title: "Cosina (filla d'Isa i Coro)", branch: "Branca Isa", type: "CAFEÏNA", recruitLocation: "Viladrau", startLevel: 7, bio: "Cosina d'en Miquel! Casada amb en Manel i mare d'en Nil i la Gina." }),
-    makeMember({ id: "manel_julia", name: "Manel", title: "Marit de la Júlia", branch: "Branca Isa", type: "ACUDIT", recruitLocation: "Viladrau", startLevel: 7, bio: "El marit de la Júlia i pare d'en Nil i la Gina! Gaudint dels boscos de Viladrau." }),
-    makeMember({ id: "nil", name: "Nil", title: "Fill de Júlia i Manel", branch: "Branca Isa", type: "CAOS", recruitMethod: "wild", wildZones: ["viladrau"], recruitLocation: "Viladrau (bosc)", startLevel: 5, bio: "Fill de la Júlia i en Manel! Explorant els boscos de pins de Viladrau." }),
-    makeMember({ id: "gina", name: "Gina", title: "Filla de Júlia i Manel", branch: "Branca Isa", type: "BERENAR", recruitMethod: "wild", wildZones: ["viladrau"], recruitLocation: "Viladrau (bosc)", startLevel: 5, bio: "Filla de la Júlia i en Manel! Collant pinyes i castanyes per Viladrau." })
+    makeMember({
+      id: "isa", name: "Tieta Isa", title: "Tieta Materna · Jaume Càncer", branch: "Branca Isa",
+      type: "CAFEÏNA", recruitLocation: "Carrer de Jaume Càncer", startLevel: 7,
+      bio: "Tieta materna d'en Miquel! Viu a Carrer de Jaume Càncer amb en Coro, la Roser, la Júlia, en Manel i tots els néts!",
+      dialogue: {
+        beforeJoin: ["TIETA ISA: Miquel! Aquí a Carrer de Jaume Càncer hi som tots: en Coro, la Roser, la Júlia, en Manel i els quatre nens!", "Captura'm amb una Mikeball i passa pel jardí d'aquí davant on juguen l'Ona, la Maia, en Nil i la Gina!"],
+        afterJoin: "La TIETA ISA s'ha unit a la teva Mikedex des de Carrer de Jaume Càncer!"
+      }
+    }),
+    makeMember({
+      id: "coro", name: "Coro", title: "Marit de la Isa · Jaume Càncer", branch: "Branca Isa",
+      type: "ACUDIT", recruitLocation: "Carrer de Jaume Càncer", startLevel: 7,
+      bio: "El marit de la Tieta Isa! Viu a Carrer de Jaume Càncer envoltat de les seves filles Roser i Júlia i tots els néts.",
+      dialogue: {
+        beforeJoin: ["CORO: Home, Miquel! Que a prop som d'Aguilar 17 des de Carrer de Jaume Càncer!", "Llança la Mikeball que ja olorem les botifarres des d'aquí!"],
+        afterJoin: "En CORO s'ha unit a la teva Mikedex des de Carrer de Jaume Càncer!"
+      }
+    }),
+    makeMember({
+      id: "roser_cosina", name: "Roser", title: "Cosina · Carrer Jaume Càncer", branch: "Branca Isa",
+      type: "NORMES", recruitLocation: "Carrer de Jaume Càncer", startLevel: 7,
+      bio: "Cosina d'en Miquel! Supermare de l'Ona i la Maia a Carrer de Jaume Càncer, imparable portant-ho tot endavant!",
+      dialogue: {
+        beforeJoin: ["ROSER: Ei Miquel! Aquí a Carrer de Jaume Càncer amb la mama Isa, en Coro, la Júlia i en Manel!", "Atrapa'm i busca l'Ona i la Maia jugant pel jardí d'aquí al davant!"],
+        afterJoin: "La ROSER s'ha unit a la teva Mikedex des de Carrer de Jaume Càncer!"
+      }
+    }),
+    makeMember({ id: "ona", name: "Ona", title: "Filla de la Roser · Jaume Càncer", branch: "Branca Isa", type: "BERENAR", recruitMethod: "wild", wildZones: ["jaume_cancer"], recruitLocation: "C/ Jaume Càncer (jardí)", startLevel: 5, bio: "Filla de la cosina Roser i germana de la Maia! Saltejant pel jardí de Carrer de Jaume Càncer." }),
+    makeMember({ id: "maia", name: "Maia", title: "Filla de la Roser · Jaume Càncer", branch: "Branca Isa", type: "CAOS", recruitMethod: "wild", wildZones: ["jaume_cancer"], recruitLocation: "C/ Jaume Càncer (jardí)", startLevel: 5, bio: "Filla de la cosina Roser i germana de l'Ona! Plena d'energia a Carrer de Jaume Càncer." }),
+    makeMember({
+      id: "julia", name: "Júlia", title: "Cosina · Carrer Jaume Càncer", branch: "Branca Isa",
+      type: "CAFEÏNA", recruitLocation: "Carrer de Jaume Càncer", startLevel: 7,
+      bio: "Cosina d'en Miquel! Viu a Carrer de Jaume Càncer amb en Manel, en Nil i la Gina.",
+      dialogue: {
+        beforeJoin: ["JÚLIA: Miquel! Tota la branca de Carrer de Jaume Càncer estem a punt per la Barbacoa d'Aguilar 17!", "Captura'm amb una Mikeball i troba en Nil i la Gina al jardí d'aquí davant!"],
+        afterJoin: "La JÚLIA s'ha unit a la teva Mikedex des de Carrer de Jaume Càncer!"
+      }
+    }),
+    makeMember({
+      id: "manel_julia", name: "Manel", title: "Marit de la Júlia · Jaume Càncer", branch: "Branca Isa",
+      type: "ACUDIT", recruitLocation: "Carrer de Jaume Càncer", startLevel: 7,
+      bio: "El marit de la Júlia i pare d'en Nil i la Gina! Viuen tots junts a Carrer de Jaume Càncer.",
+      dialogue: {
+        beforeJoin: ["MANEL: Ei Miquel! A Carrer de Jaume Càncer ja tenim gana de Barbacoa Familiar!", "Vinga, llança una Mikeball i anem cap a Maragall!"],
+        afterJoin: "En MANEL s'ha unit a la teva Mikedex des de Carrer de Jaume Càncer!"
+      }
+    }),
+    makeMember({ id: "nil", name: "Nil", title: "Fill de Júlia i Manel · J. Càncer", branch: "Branca Isa", type: "CAOS", recruitMethod: "wild", wildZones: ["jaume_cancer"], recruitLocation: "C/ Jaume Càncer (jardí)", startLevel: 5, bio: "Fill de la Júlia i en Manel! Jugant amb la Gina, l'Ona i la Maia a Carrer de Jaume Càncer." }),
+    makeMember({ id: "gina", name: "Gina", title: "Filla de Júlia i Manel · J. Càncer", branch: "Branca Isa", type: "BERENAR", recruitMethod: "wild", wildZones: ["jaume_cancer"], recruitLocation: "C/ Jaume Càncer (jardí)", startLevel: 5, bio: "Filla de la Júlia i en Manel! Plena d'alegria a Carrer de Jaume Càncer." })
   ];
 
   return {

@@ -140,6 +140,11 @@
     }
     const warp = (map.warps || []).find((w) => w.x === state.x && w.y === state.y);
     if (warp) {
+      if (state.mapId === "house" && (!state.recruitedIds.includes("vera") || !state.recruitedIds.includes("miquel_jr"))) {
+        state.y = 7; state.dir = "up"; AE.sfx.bump();
+        startDialogue(["MIQUEL: Espera! Abans de sortir a recórrer Barcelona i Viladrau, captura la VERA i en MIQUEL JR. aquí dins d'Aguilar 17!", "Els tres fills (Guillem, Vera i Miquel Jr.) han de ser els tres primers Mikemons del teu equip!"]);
+        return;
+      }
       AE.sfx.door();
       startFadeTransition(() => {
         state.mapId = warp.toMap; state.x = warp.toX; state.y = warp.toY; state.dir = warp.dir || "down";
@@ -202,7 +207,7 @@
         const lines = [];
         if (extraAfterLines && extraAfterLines.length) lines.push(...extraAfterLines);
         lines.push(dest === "box" ? `${fam.name} capturat/da! Enviat/da al PC Mikemon (${state.recruitedIds.length}/${FD.familyRoster.length}).` : (fam.dialogue && fam.dialogue.afterJoin) || `${fam.name} s'ha unit al teu equip de Mikemon!`);
-        if (state.recruitedIds.length >= FD.familyRoster.length) lines.push("ENHORABONA! HAS REUNIT ELS 58 MIKEMON DE TOTA LA FAMÍLIA PAIRÓ! ETS UN MESTRE MIKEMON!");
+        if (state.recruitedIds.length >= FD.familyRoster.length) lines.push(`ENHORABONA! HAS REUNIT TOTS ELS ${FD.familyRoster.length} MIKEMON DE LA FAMÍLIA PAIRÓ! ETS UN MESTRE MIKEMON!`);
         startDialogue(lines, null, "overworld", fam);
       },
       onVictory: () => { startDialogue([`${fam.name}: Uff, m'has deixat KO! Torna a provar-ho i prem MIKEBALL abans de derrotar-me per capturar-me!`], null, "overworld", fam); }
@@ -497,9 +502,9 @@
     state = createNewGameState(); lastZoneLabel = ""; mode = "overworld"; updateLocationDisplay(true); AE.startMusic("overworld"); saveGame(false);
     startDialogue([
       `Benvingut a MIKEMON, ${FD.config.playerName}!`,
-      `El teu objectiu: reunir els ${FD.familyRoster.length} Mikemon de TOTA la família Pairó entre Barcelona i Viladrau!`,
-      `Surt d'Aguilar 17, agafa la MOTO, consulta el MAPA i puja fins al nord de Collserola per anar a VILADRAU (casa de la Nené i en Pare Miquel)!`,
-      `Captura família pels carrers, als Lluïsos, al Bar, a l'herba alta dels parcs i derrota l'Inspector Víctor a Maragall!`
+      `Ja portes en GUILLEM (6 anys) a l'equip! Primer captura la VERA (8 anys) i en MIQUEL JR. (12 anys) aquí dins d'Aguilar 17 perquè els teus 3 fills siguin els primers!`,
+      `Després surt, agafa la MOTO i reuneix els ${FD.familyRoster.length} Mikemon per Barcelona (Aguilar 17, Jaume Càncer, Dominics, Lluïsos...) i fins a VILADRAU!`,
+      `A Viladrau t'esperen la Nené, en Pare Miquel, la Lynn, l'Ermita de l'Erola... i a Metro Maragall, el duel contra l'Inspector Víctor!`
     ], () => { state.flags.introShown = true; saveGame(false); });
   }
 
@@ -589,7 +594,7 @@
     ctx.fillStyle = "#78c850"; ctx.fillRect(0, 144, LOGICAL_W, 144); ctx.fillStyle = "#d7d5c8"; ctx.fillRect(0, 166, LOGICAL_W, 24);
     drawGbcBox(18, 14, 284, 72, "#f8f9f0", "#1a252e"); ctx.textAlign = "center";
     ctx.fillStyle = "#1a252e"; ctx.font = "bold 22px monospace"; ctx.fillText(FD.config.gameTitle, LOGICAL_W / 2, 42);
-    ctx.fillStyle = "#2a9d8f"; ctx.font = "bold 10px monospace"; ctx.fillText("BARCELONA & VILADRAU · 58 MIKEMONS", LOGICAL_W / 2, 59);
+    ctx.fillStyle = "#2a9d8f"; ctx.font = "bold 10px monospace"; ctx.fillText(`BARCELONA & VILADRAU · ${FD.familyRoster.length} MIKEMONS`, LOGICAL_W / 2, 59);
     ctx.fillStyle = "#5f6c7b"; ctx.font = "bold 9px monospace"; ctx.fillText("MIQUEL PAIRÓ · AGUILAR 17", LOGICAL_W / 2, 75);
     const bob = Math.sin(globalTime * 4.5) > 0 ? 0 : -2;
     [{ spriteKey: "player", type: "NORMES" }, ...FD.familyRoster.slice(0, 4)].forEach((u, i) => SE.drawBattleSprite(ctx, u, 20 + i * 58, 112 + (i % 2 === 0 ? bob : -bob), 48));
@@ -776,26 +781,27 @@
         else if (t === T.SIDEWALK || t === T.BENCH || t === T.LAMP || t === T.SIGN) col = "#d9d6ca"; else if (t === T.PATH_GRAVEL) col = "#e3cfa3";
         else if (t === T.TREE || t === T.HEDGE || t === T.PALM) col = "#2a7535"; else if (t === T.TALL_GRASS) col = "#4fa332";
         else if (t === T.ROOF_RED || t === T.WALL_BRICK) col = "#c45147"; else if (t === T.ROOF_BLUE || t === T.WALL_CAFE) col = "#2f6b94";
-        else if (t === T.ROOF_SLATE || t === T.WALL_SHOP) col = "#b59a7a"; else if (t === T.SAGRADA_TOP || t === T.SAGRADA_BASE) col = "#e8b44c";
+        else if (t === T.ROOF_SLATE || t === T.WALL_SHOP) col = "#b59a7a"; else if (t === T.SAGRADA_TOP || t === T.SAGRADA_BASE || t === T.ERMITA) col = "#e8b44c";
         else if (t === T.TIBIDABO) col = "#ffffff"; else if (t === T.CELEBRATION || t === T.STATION_ARCH) col = "#d93b55"; else if (t === T.DOOR) col = "#ffe66d";
         ctx.fillStyle = col; ctx.fillRect(ox + x * cw, oy + y * ch, cw, ch);
       }
       const labels = inViladrau ? [
-        { x: 9, y: 4, txt: "CASA NENÉ i PARE", bg: "#a83c32", fg: "#fff" }, { x: 16, y: 6, txt: "ESTRELLES", bg: "#c98a00", fg: "#fff" },
-        { x: 2, y: 11, txt: "FONT", bg: "#1b5ea8", fg: "#fff" }, { x: 2, y: 15, txt: "BOSC (NIL/GINA)", bg: "#2d6e2e", fg: "#fff" },
+        { x: 9, y: 4, txt: "CASA NENÉ i PARE", bg: "#a83c32", fg: "#fff" }, { x: 15, y: 6, txt: "ERMITA EROLA", bg: "#c98a00", fg: "#fff" },
+        { x: 2, y: 8, txt: "PRAT GOSSOS", bg: "#2d6e2e", fg: "#fff" }, { x: 2, y: 12, txt: "FONT", bg: "#1b5ea8", fg: "#fff" },
         { x: 9, y: 18, txt: "↓ BARCELONA", bg: "#a61c3c", fg: "#fff" }
       ] : [
         { x: 17, y: 2, txt: "↑ VILADRAU", bg: "#a61c3c", fg: "#fff" }, { x: 2, y: 2, txt: "COLLSEROLA", bg: "#1d5b28", fg: "#fff" },
         { x: 14, y: 6, txt: "AGUILAR 17", bg: "#a83c32", fg: "#fff" }, { x: 27, y: 6, txt: "GUINARDÓ", bg: "#2d6e2e", fg: "#fff" },
-        { x: 2, y: 17, txt: "LLUÏSOS", bg: "#2c4c6e", fg: "#fff" }, { x: 15, y: 27, txt: "EIXAMPLE", bg: "#4a3f35", fg: "#fff" },
-        { x: 25, y: 27, txt: "SAGRADA F.", bg: "#9c621c", fg: "#fff" }, { x: 34, y: 26, txt: "MARAGALL", bg: "#a61c3c", fg: "#fff" },
-        { x: 2, y: 31, txt: "MONTJUÏC", bg: "#1d5b28", fg: "#fff" }, { x: 15, y: 37, txt: "PLATJA BARCELONETA · MAR", bg: "#1b5ea8", fg: "#fff" }
+        { x: 2, y: 17, txt: "LLUÏSOS", bg: "#2c4c6e", fg: "#fff" }, { x: 24, y: 17, txt: "JAUME CÀNCER", bg: "#a83c32", fg: "#fff" },
+        { x: 15, y: 27, txt: "EIXAMPLE", bg: "#4a3f35", fg: "#fff" }, { x: 25, y: 27, txt: "SAGRADA F.", bg: "#9c621c", fg: "#fff" },
+        { x: 34, y: 26, txt: "MARAGALL", bg: "#a61c3c", fg: "#fff" }, { x: 1, y: 26, txt: "C/ DOMINICS", bg: "#2c4c6e", fg: "#fff" },
+        { x: 2, y: 32, txt: "MONTJUÏC", bg: "#1d5b28", fg: "#fff" }, { x: 15, y: 37, txt: "PLATJA BARCELONETA · MAR", bg: "#1b5ea8", fg: "#fff" }
       ];
       ctx.font = "bold 7px monospace";
       labels.forEach((lb) => { const lx = ox + lb.x * cw, ly = oy + lb.y * ch, w = lb.txt.length * 4.5 + 4; ctx.fillStyle = lb.bg; ctx.fillRect(lx, ly - 6, w, 9); ctx.fillStyle = lb.fg; ctx.fillText(lb.txt, lx + 2, ly + 1); });
       const dot = (gx, gy, col = "#00ff88") => { ctx.fillStyle = col; ctx.fillRect(ox + gx * cw, oy + gy * ch, cw, ch); ctx.strokeStyle = "#111"; ctx.lineWidth = 1; ctx.strokeRect(ox + gx * cw, oy + gy * ch, cw, ch); };
       (mapObj.npcs || []).forEach((npc) => { if (["recruit_talk", "recruit_spar", "recruit_item", "recruit_blessing"].includes(npc.type) && !state.recruitedIds.includes(npc.familyId)) dot(npc.x, npc.y, npc.type === "recruit_blessing" ? "#ffe066" : "#00ff88"); });
-      if (!inViladrau) { if (!state.recruitedIds.includes("miquel_jr")) dot(18, 19); if (!state.recruitedIds.includes("nuria") || !state.recruitedIds.includes("adria") || !state.recruitedIds.includes("max")) dot(6, 18); }
+      if (!inViladrau) { if (!state.recruitedIds.includes("vera") || !state.recruitedIds.includes("miquel_jr")) dot(18, 8); if (!state.recruitedIds.includes("nuria") || !state.recruitedIds.includes("adria") || !state.recruitedIds.includes("max")) dot(6, 18); }
       else { if (!state.recruitedIds.includes("nene") || !state.recruitedIds.includes("pare_miquel")) dot(12, 7); }
       let px = state.x, py = state.y;
       if (state.mapId === "house") { px = 18; py = 8; } else if (state.mapId === "cafe") { px = 18; py = 19; } else if (state.mapId === "lluisos") { px = 6; py = 18; } else if (state.mapId === "viladrau_house") { px = 12; py = 7; }
@@ -841,9 +847,9 @@
     if (pauseState.tab === "quests") {
       drawGbcBox(8, 8, LOGICAL_W - 16, LOGICAL_H - 16, "#f4f6ee"); ctx.fillStyle = "#14524a"; ctx.font = "bold 11px monospace"; ctx.fillText(`OBJECTIU: FAMÍLIA (${state.recruitedIds.length}/${FD.familyRoster.length})`, 18, 28);
       [
-        { done: state.recruitedIds.includes("jon") && state.recruitedIds.includes("gloria") && state.recruitedIds.includes("adam"), text: "Aguilar 17: Glòria, Adam i Jon" },
-        { done: state.recruitedIds.includes("nuria") && state.recruitedIds.includes("adria"), text: "Lluïsos: Núria, Adrià i Max" },
-        { done: state.recruitedIds.includes("nene") && state.recruitedIds.includes("pare_miquel"), text: "Viladrau: Nené, Pare Miquel i família" },
+        { done: state.recruitedIds.includes("guillem") && state.recruitedIds.includes("vera") && state.recruitedIds.includes("miquel_jr"), text: "Casa Pairó: Guillem, Vera i Miquel Jr." },
+        { done: state.recruitedIds.includes("jon") && state.recruitedIds.includes("gloria") && state.recruitedIds.includes("adam") && state.recruitedIds.includes("avia_magda"), text: "Aguilar 17: Glòria, Adam, Jon i avis" },
+        { done: state.recruitedIds.includes("nene") && state.recruitedIds.includes("pare_miquel") && state.recruitedIds.includes("lynn") && state.recruitedIds.includes("guifre"), text: "Viladrau: pares, Lynn i Ermita Erola" },
         { done: state.flags.gerardDefeated && state.recruitedIds.includes("gemma"), text: "Tallat del Bar i captura la Gemma" },
         { done: state.flags.victorDefeated, text: "Derrota l'Inspector Víctor (Maragall)" },
         { done: state.recruitedIds.length >= FD.familyRoster.length, text: `Captura tots ${FD.familyRoster.length} Mikemons (BCN+Viladrau)` }
