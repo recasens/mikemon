@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Mikemon — Barcelona & Viladrau (58 Mikemons de la Família Pairó)</title>
+  <meta name="description" content="Mikemon: RPG 2D d'estil Game Boy Color en català amb tota la família Pairó (58 Mikemons) entre Barcelona i Viladrau." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-stage">
+    <section class="gbc-shell" aria-label="Consola portàtil Mikemon">
+      <div class="shell-top-bar">
+        <span>MIKEMON POCKET</span>
+        <span id="save-indicator" class="save-indicator" role="status" aria-live="polite">DESAT</span>
+      </div>
+      <div class="screen-bezel">
+        <div class="bezel-top-row">
+          <div class="power-column" aria-hidden="true">
+            <span class="power-led"></span>
+            <span class="power-label">PWR</span>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="game-canvas" width="640" height="576" aria-label="Pantalla del joc Mikemon"></canvas>
+          </div>
+        </div>
+        <div class="bezel-brand" aria-hidden="true">
+          <span>MIKEMON</span>
+          <span class="brand-color"><span>C</span><span>O</span><span>L</span><span>O</span><span>R</span></span>
+        </div>
+      </div>
+      <div class="quick-strip">
+        <div id="location-pill" class="location-pill">La Font d'en Fargues</div>
+        <button id="mute-btn" class="mute-toggle" type="button" aria-label="Activar o silenciar el so retro">🔊 SO ACTIU</button>
+      </div>
+      <div class="controls-deck">
+        <div class="main-controls-row">
+          <div class="dpad-zone" role="group" aria-label="Creueta direccional">
+            <div class="dpad-well"></div>
+            <button id="btn-up" class="dpad-btn dpad-up" type="button" aria-label="Amunt">▲</button>
+            <button id="btn-down" class="dpad-btn dpad-down" type="button" aria-label="Avall">▼</button>
+            <button id="btn-left" class="dpad-btn dpad-left" type="button" aria-label="Esquerra">◀</button>
+            <button id="btn-right" class="dpad-btn dpad-right" type="button" aria-label="Dreta">▶</button>
+            <div class="dpad-center" aria-hidden="true"></div>
+          </div>
+          <div class="ab-zone" role="group" aria-label="Botons d'acció">
+            <div class="ab-wrap">
+              <button id="btn-b" class="ab-btn" type="button" aria-label="Botó B Menú o Enrere">B</button>
+              <span class="ab-caption">MENÚ</span>
+            </div>
+            <div class="ab-wrap">
+              <button id="btn-a" class="ab-btn" type="button" aria-label="Botó A Interactuar o Confirmar">A</button>
+              <span class="ab-caption">OK</span>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-deck">
+          <div class="pill-controls">
+            <div class="pill-wrap">
+              <button id="btn-select" class="pill-btn" type="button" aria-label="Silenciar so"></button>
+              <span class="pill-label">SO</span>
+            </div>
+            <div class="pill-wrap">
+              <button id="btn-start" class="pill-btn" type="button" aria-label="Obrir menú"></button>
+              <span class="pill-label">MENÚ</span>
+            </div>
+          </div>
+          <div class="speaker-grille" aria-hidden="true">
+            <span class="speaker-slot"></span><span class="speaker-slot"></span><span class="speaker-slot"></span><span class="speaker-slot"></span><span class="speaker-slot"></span>
+          </div>
+        </div>
+        <div class="kbd-hint">TECLES: FLETXES / WASD · Z = A · X = B · M = SO</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="familyData.js"></script>
+  <script src="mapData.js"></script>
+  <script src="audio.js"></script>
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
