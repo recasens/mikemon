@@ -188,7 +188,12 @@ html, body {
   margin-bottom: 10px;
 }
 .lock-title { margin: 0 0 6px; font-size: 18px; font-weight: 900; letter-spacing: 0.06em; color: #f8fffe; }
-.lock-subtitle { margin: 0 0 16px; font-size: 12px; line-height: 1.45; color: #dff7f2; }
+.lock-subtitle { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: #dff7f2; }
+.lock-hint {
+  margin: 0 0 14px; padding: 8px 10px; border-radius: 8px;
+  background: rgba(12, 46, 42, 0.42); border: 1px solid rgba(249, 199, 79, 0.35);
+  font-size: 11px; line-height: 1.45; font-weight: 700; color: #fff5cc;
+}
 .lock-form { display: flex; flex-direction: column; gap: 11px; }
 .lock-input-row { display: flex; gap: 6px; }
 .lock-input {
