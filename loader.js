@@ -18,7 +18,7 @@
 
   function fetchVault() {
     if (!vaultPromise) {
-      vaultPromise = fetch(VAULT_URL, { cache: "no-cache" }).then((res) => {
+      vaultPromise = fetch(VAULT_URL + "?t=" + Date.now(), { cache: "no-store" }).then((res) => {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.arrayBuffer();
       });
